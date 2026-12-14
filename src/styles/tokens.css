@@ -1,0 +1,57 @@
+/* UniMate Editorial Brutalist Design Tokens — synced with apps/web/styles.css */
+
+:root {
+  /* Core Palette */
+  --cream-bg: #f7f3ee;
+  --auth-bg: #faf8f5;
+  --white: #ffffff;
+  --ink: #141413;
+  --ink-secondary: #4a4640;
+  --ink-muted: #6f6a62;
+  --ink-subtle: #999288;
+
+  /* Brand & Accent Surfaces */
+  --sage-pill: #9ab8bc;
+  --sage-pill-hover: #8aaeb3;
+  --sage-soft: #e3edee;
+  --sand-soft: #f4ebd9;
+  --lavender-soft: #eae6f2;
+  --terracotta: #d97757;
+  --terracotta-soft: #f6e7df;
+  --danger: #b54d2b;
+  --pill-bg: #f1eee8;
+  --divider: #e5e0d7;
+  --ink-wash: rgba(20, 20, 19, 0.06);
+  --cream-glass: rgba(247, 243, 238, 0.88);
+  --backdrop-scrim: rgba(20, 20, 19, 0.72);
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "DejaVu Serif", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Geometry & Borders */
+  --border-w: 2px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Hard Zero-Blur Ink Shadows */
+  --shadow-sm: 0 2px 0 var(--ink);
+  --shadow-md: 0 3px 0 var(--ink);
+  --shadow-lg: 0 5px 0 var(--ink);
+  --shadow-xl: 0 8px 0 var(--ink);
+
+  /* Layout */
+  --container-max: 1200px;
+  --stage-max: 1280px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+
+  /* Motion */
+  --ease-soothe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 360ms;
+}
