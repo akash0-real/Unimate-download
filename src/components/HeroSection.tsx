@@ -19,37 +19,33 @@ export function HeroSection() {
       <div className="container">
         <motion.div
           className="hero__content"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <h1 id="hero-heading" className="hero__title">
-            Your campus, built for real work.
+            Campus collaboration, verified by email.
           </h1>
 
           <p className="hero__subtitle">
-            Verified campus collaboration OS in Rust. Co-work at live Study Tables, unblock in 15
-            minutes, and ship projects with classmates.
+            Native Rust desktop app and web PWA for live Study Tables, 15-minute Unblock Cards, and
+            campus Ship Rooms.
           </p>
 
           <div className="hero__actions">
-            <a
-              href={primaryTarget.downloadUrl}
-              className="btn btn--primary btn--lg"
-            >
+            <a href={primaryTarget.downloadUrl} className="btn btn--primary btn--lg">
               <Download size={18} aria-hidden="true" />
               <span>Download for {primaryTarget.name}</span>
             </a>
 
             <a href="#workflows" className="btn btn--lg">
-              <span>Explore screenshots</span>
+              <span>Browse screens</span>
             </a>
           </div>
 
-          <div className="hero__meta">
-            <span className="pill pill--white">{UNIMATE_VERSION}</span>
-            <span>Linux, macOS, Windows, and Web PWA</span>
-          </div>
+          <p className="hero__meta">
+            {UNIMATE_VERSION}, Linux, macOS, Windows, and Web PWA
+          </p>
         </motion.div>
       </div>
 

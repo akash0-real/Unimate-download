@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Check, Copy, Download, Laptop, Monitor, Terminal } from 'lucide-react';
 import {
   DOWNLOAD_TARGETS,
@@ -45,26 +44,18 @@ export function DownloadSection() {
             Download UniMate.
           </h2>
           <p className="section__subtitle">
-            Each release archive bundles the native desktop app, the Axum backend server, and the
-            built-in Web &amp; Mobile PWA ({UNIMATE_VERSION}).
+            Each {UNIMATE_VERSION} archive includes the native desktop binary, the Axum server, and
+            the /web/ PWA.
           </p>
         </div>
 
         <div className="download-grid">
-          {DOWNLOAD_TARGETS.map((target, idx) => {
+          {DOWNLOAD_TARGETS.map((target) => {
             const isRecommended = target.id === detected;
             return (
-              <motion.article
+              <article
                 key={target.id}
                 className={`surface-card download-card${isRecommended ? ' download-card--recommended' : ''}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
               >
                 <div>
                   <div className="download-card__head">
@@ -72,7 +63,7 @@ export function DownloadSection() {
                       <PlatformIcon id={target.id} />
                       <h3 className="download-card__name">{target.name}</h3>
                     </div>
-                    {isRecommended && <span className="pill pill--white">Detected</span>}
+                    {isRecommended && <span className="pill pill--surface">Your OS</span>}
                   </div>
                   <p className="download-card__arch">{target.arch}</p>
                 </div>
@@ -103,14 +94,11 @@ export function DownloadSection() {
                     <Download size={16} aria-hidden="true" />
                     <span>Download for {target.name}</span>
                   </a>
-                  <a
-                    href={target.checksumUrl}
-                    className="download-card__checksum"
-                  >
-                    {target.archive} · SHA-256
+                  <a href={target.checksumUrl} className="download-card__checksum">
+                    {target.archive} (SHA-256)
                   </a>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
@@ -119,7 +107,7 @@ export function DownloadSection() {
           <div className="selfhost-bar__copy">
             <h3 className="selfhost-bar__title">Self-host for your campus</h3>
             <p className="selfhost-bar__desc">
-              Launch the Axum backend and built-in /web/ PWA with Docker Compose or Cargo.
+              Run the Axum backend and built-in /web/ PWA with Docker Compose or Cargo.
             </p>
           </div>
 

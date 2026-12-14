@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { ARCHITECTURE_PILLARS } from '../data/unimate';
 
@@ -8,36 +7,25 @@ export function ArchitectureSection() {
       <div className="container">
         <div className="section__header">
           <h2 id="architecture-heading" className="section__title">
-            Rust speed, everywhere you work.
+            Three Rust crates and a zero-dep PWA.
           </h2>
           <p className="section__subtitle">
-            A 3-crate Rust monorepo paired with a zero-dependency web companion, sharing one
-            camelCase HTTP and SSE contract.
+            One shared domain crate powers the native desktop client, the Axum server, and the
+            built-in web companion.
           </p>
         </div>
 
         <div className="pillars-grid">
-          {ARCHITECTURE_PILLARS.map((pillar, idx) => {
+          {ARCHITECTURE_PILLARS.map((pillar) => {
             const cardClass =
-              pillar.tint === 'white'
+              pillar.tint === 'surface'
                 ? 'surface-card pillar-card'
                 : `surface-card surface-card--${pillar.tint} pillar-card`;
 
             return (
-              <motion.article
-                key={pillar.id}
-                className={cardClass}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
+              <article key={pillar.id} className={cardClass}>
                 <div className="pillar-card__top">
-                  <span className="pill pill--white">{pillar.tag}</span>
+                  <span className="pill pill--surface">{pillar.tag}</span>
                   <h3 className="pillar-card__title">{pillar.title}</h3>
                   <p className="pillar-card__desc">{pillar.description}</p>
                 </div>
@@ -50,7 +38,7 @@ export function ArchitectureSection() {
                     </li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             );
           })}
         </div>

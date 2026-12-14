@@ -17,8 +17,7 @@ export function SiteFooter() {
               <span>UniMate.</span>
             </a>
             <p className="footer-brand__desc">
-              Human-only, verified campus collaboration OS built in Rust. Open source under the MIT
-              License.
+              Verified campus collaboration OS built in Rust. Open source under the MIT License.
             </p>
           </div>
 
@@ -32,7 +31,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a href="#workflows" className="footer-col__link">
-                  Screenshots tour
+                  Workspace screens
                 </a>
               </li>
               <li>
@@ -106,8 +105,8 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          <span>UniMate · Editorial Brutalist Campus OS</span>
-          <span>MIT License · Built with Rust, Axum, and egui</span>
+          <span>UniMate, Editorial Brutalist Campus OS</span>
+          <span>MIT License, built with Rust, Axum, and egui</span>
         </div>
       </div>
     </footer>
