@@ -3,12 +3,9 @@ import { Check, Copy, Download, Laptop, Monitor, Terminal } from 'lucide-react';
 import {
   DOWNLOAD_TARGETS,
   type PlatformKey,
-  UNIMATE_RELEASES_URL,
   UNIMATE_VERSION,
   detectUserPlatform,
 } from '../data/unimate';
-
-const SELFHOST_CMD = 'docker compose up -d --build';
 
 function PlatformIcon({ id }: { id: PlatformKey }) {
   if (id === 'linux') return <Terminal size={20} aria-hidden="true" />;
@@ -44,8 +41,12 @@ export function DownloadSection() {
             Download UniMate.
           </h2>
           <p className="section__subtitle">
-            Each {UNIMATE_VERSION} archive includes the native desktop binary, the Axum server, and
-            the /web/ PWA.
+            Each {UNIMATE_VERSION} package includes the native desktop app and companion web client.
+            By downloading or signing in, you agree to the{' '}
+            <a href="#terms" className="inline-link">
+              Terms and Conditions
+            </a>
+            .
           </p>
         </div>
 
@@ -101,44 +102,6 @@ export function DownloadSection() {
               </article>
             );
           })}
-        </div>
-
-        <div className="surface-card surface-card--sand selfhost-bar">
-          <div className="selfhost-bar__copy">
-            <h3 className="selfhost-bar__title">Self-host for your campus</h3>
-            <p className="selfhost-bar__desc">
-              Run the Axum backend and built-in /web/ PWA with Docker Compose or Cargo.
-            </p>
-          </div>
-
-          <div className="selfhost-bar__cmd-wrap">
-            <code className="selfhost-bar__code">{SELFHOST_CMD}</code>
-            <button
-              type="button"
-              className="btn btn--sm"
-              onClick={() => handleCopy('docker', SELFHOST_CMD)}
-            >
-              {copiedKey === 'docker' ? (
-                <>
-                  <Check size={14} aria-hidden="true" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={14} aria-hidden="true" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-            <a
-              href={UNIMATE_RELEASES_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn--sm btn--ink"
-            >
-              All releases
-            </a>
-          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,3 @@
-import { UNIMATE_RELEASES_URL, UNIMATE_REPO_URL, UNIMATE_VERSION } from '../data/unimate';
-
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -17,7 +15,8 @@ export function SiteFooter() {
               <span>UniMate.</span>
             </a>
             <p className="footer-brand__desc">
-              Verified campus collaboration OS built in Rust. Open source under the MIT License.
+              Verified campus collaboration OS built in Rust. Human-only workspaces isolated to
+              your college domain.
             </p>
           </div>
 
@@ -64,36 +63,21 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="footer-col__heading">Open Source</h3>
+            <h3 className="footer-col__heading">Legal and Privacy</h3>
             <ul className="footer-col__list">
               <li>
-                <a
-                  href={UNIMATE_REPO_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-col__link"
-                >
-                  Source repository
+                <a href="#terms" className="footer-col__link">
+                  Terms and Conditions
                 </a>
               </li>
               <li>
-                <a
-                  href={UNIMATE_RELEASES_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-col__link"
-                >
-                  GitHub Releases ({UNIMATE_VERSION})
+                <a href="#terms" className="footer-col__link">
+                  No-AI Data Pledge
                 </a>
               </li>
               <li>
-                <a
-                  href={`${UNIMATE_REPO_URL}/blob/main/DEPLOYMENT.md`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-col__link"
-                >
-                  Deployment guide
+                <a href="#terms" className="footer-col__link">
+                  Campus Email Privacy
                 </a>
               </li>
             </ul>
@@ -105,8 +89,8 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          <span>UniMate, Editorial Brutalist Campus OS</span>
-          <span>MIT License, built with Rust, Axum, and egui</span>
+          <span>UniMate, Verified Campus Collaboration OS</span>
+          <span>Human-only campus workspaces. Never used for AI training.</span>
         </div>
       </div>
     </footer>

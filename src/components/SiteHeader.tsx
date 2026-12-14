@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
-import { UNIMATE_REPO_URL } from '../data/unimate';
 
 const NAV_ITEMS = [
   { href: '#demo', label: 'Demo' },
   { href: '#workflows', label: 'Workflows' },
   { href: '#architecture', label: 'Architecture' },
   { href: '#download', label: 'Download' },
+  { href: '#terms', label: 'Terms' },
 ];
 
 export function SiteHeader() {
@@ -42,14 +42,6 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
-          <a
-            href={UNIMATE_REPO_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="nav-link"
-          >
-            GitHub
-          </a>
         </nav>
 
         <div className="header-actions">
@@ -84,15 +76,6 @@ export function SiteHeader() {
                 {item.label}
               </a>
             ))}
-            <a
-              href={UNIMATE_REPO_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-nav__link"
-              onClick={() => setMenuOpen(false)}
-            >
-              GitHub
-            </a>
             <a
               href="#download"
               className="btn btn--primary"
