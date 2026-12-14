@@ -10,6 +10,14 @@ export function WorkflowShowcase() {
 
   const activeShot = WORKFLOW_SHOTS[activeIndex];
 
+  // Eagerly preload all 8 screenshots so tab switches are instant with zero blank frames
+  useEffect(() => {
+    WORKFLOW_SHOTS.forEach((shot) => {
+      const img = new Image();
+      img.src = shot.image;
+    });
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -31,11 +39,6 @@ export function WorkflowShowcase() {
     setActiveIndex((prev) => (prev === WORKFLOW_SHOTS.length - 1 ? 0 : prev + 1));
   };
 
-  const surfaceClass =
-    activeShot.tint === 'white'
-      ? 'surface-card'
-      : `surface-card surface-card--${activeShot.tint}`;
-
   return (
     <section id="workflows" className="section" aria-labelledby="workflows-heading">
       <div className="container container--wide">
@@ -49,136 +52,123 @@ export function WorkflowShowcase() {
           </p>
         </div>
 
-        <div className="tour-tabs" role="tablist" aria-label="UniMate product screens">
-          {WORKFLOW_SHOTS.map((shot, idx) => {
-            const selected = idx === activeIndex;
-            return (
-              <button
-                key={shot.id}
-                type="button"
-                role="tab"
-                id={`tab-${shot.id}`}
-                aria-selected={selected}
-                aria-controls={`panel-${shot.id}`}
-                className={`tour-tab${selected ? ' tour-tab--active' : ''}`}
-                onClick={() => setActiveIndex(idx)}
-              >
-                {selected && (
-                  <motion.span
-                    layoutId="active-workflow-pill"
-                    className="tour-tab__bg"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+        <div className="workspace-split">
+          <div className="workspace-rail" role="tablist" aria-label="UniMate product screens">
+            {WORKFLOW_SHOTS.map((shot, idx) => {
+              const selected = idx === activeIndex;
+              const tintClass =
+                selected && shot.tint !== 'white' ? ` workspace-item--${shot.tint}` : '';
+
+              return (
+                <div
+                  key={shot.id}
+                  className={`workspace-item${selected ? ' workspace-item--active' : ''}${tintClass}`}
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${shot.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${shot.id}`}
+                    className="workspace-item__trigger"
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    <span className="workspace-item__num">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="workspace-item__name">{shot.label}</span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {selected && (
+                      <motion.div
+                        key={`detail-${shot.id}`}
+                        className="workspace-item__body"
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <p className="workspace-item__title serif">{shot.title}</p>
+                        <p className="workspace-item__summary">{shot.summary}</p>
+                        <ul className="workspace-item__list">
+                          {shot.highlights.map((point) => (
+                            <li key={point} className="workspace-item__point">
+                              <Check size={14} className="tour-info__icon" aria-hidden="true" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            className="workspace-stage"
+            role="tabpanel"
+            id={`panel-${activeShot.id}`}
+            aria-labelledby={`tab-${activeShot.id}`}
+          >
+            <div className="workspace-frame">
+              <AnimatePresence mode="wait">
+                <motion.button
+                  key={activeShot.id}
+                  type="button"
+                  className="workspace-frame__btn"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={`Inspect ${activeShot.label} screenshot full size`}
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.985 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <img
+                    src={activeShot.image}
+                    alt={activeShot.alt}
+                    className="workspace-frame__img"
+                    decoding="async"
                   />
-                )}
-                <span className="tour-tab__label">{shot.label}</span>
-              </button>
-            );
-          })}
-        </div>
+                  <span className="tour-preview__zoom">
+                    <Maximize2 size={13} aria-hidden="true" />
+                    <span>Full view</span>
+                  </span>
+                </motion.button>
+              </AnimatePresence>
 
-        <div
-          className="tour-stage"
-          role="tabpanel"
-          id={`panel-${activeShot.id}`}
-          aria-labelledby={`tab-${activeShot.id}`}
-        >
-          <div className={`${surfaceClass} tour-info`}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeShot.id}
-                className="tour-info__top"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="pill pill--white">{activeShot.label}</span>
-                <h3 className="tour-info__heading">{activeShot.title}</h3>
-                <p className="tour-info__summary">{activeShot.summary}</p>
-                <p className="tour-info__detail">{activeShot.detail}</p>
+              <div className="workspace-frame__bar">
+                <div className="workspace-frame__meta">
+                  <span className="pill pill--sage">{activeShot.label}</span>
+                  <span className="workspace-frame__caption">{activeShot.detail}</span>
+                </div>
 
-                <ul className="tour-info__list">
-                  {activeShot.highlights.map((point) => (
-                    <li key={point} className="tour-info__item">
-                      <Check size={16} className="tour-info__icon" aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="tour-info__nav">
-              <span className="tour-info__counter">
-                {activeIndex + 1} / {WORKFLOW_SHOTS.length}
-              </span>
-              <div className="tour-info__arrows">
-                <button
-                  type="button"
-                  className="btn btn--sm"
-                  onClick={handlePrev}
-                  aria-label="Previous screenshot"
-                >
-                  <ChevronLeft size={16} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--sm"
-                  onClick={handleNext}
-                  aria-label="Next screenshot"
-                >
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
+                <div className="tour-info__arrows">
+                  <span className="tour-info__counter">
+                    {activeIndex + 1} / {WORKFLOW_SHOTS.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn--sm"
+                    onClick={handlePrev}
+                    aria-label="Previous screenshot"
+                  >
+                    <ChevronLeft size={16} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--sm"
+                    onClick={handleNext}
+                    aria-label="Next screenshot"
+                  >
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-
-          <div className="tour-preview">
-            <AnimatePresence mode="wait">
-              <motion.button
-                key={activeShot.id}
-                type="button"
-                className="tour-preview__btn"
-                onClick={() => setLightboxOpen(true)}
-                aria-label={`Inspect ${activeShot.label} screenshot full size`}
-                initial={{ opacity: 0, scale: 0.99 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.99 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <img
-                  src={activeShot.image}
-                  alt={activeShot.alt}
-                  className="tour-preview__img"
-                  loading={activeIndex === 0 ? 'eager' : 'lazy'}
-                />
-                <span className="tour-preview__zoom">
-                  <Maximize2 size={13} aria-hidden="true" />
-                  <span>Full view</span>
-                </span>
-              </motion.button>
-            </AnimatePresence>
-          </div>
-        </div>
-
-        <div className="gallery-strip" aria-label="All screenshots">
-          {WORKFLOW_SHOTS.map((shot, idx) => (
-            <button
-              key={shot.id}
-              type="button"
-              className={`gallery-thumb${idx === activeIndex ? ' gallery-thumb--active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
-              aria-current={idx === activeIndex ? 'true' : undefined}
-            >
-              <img
-                src={shot.image}
-                alt={shot.alt}
-                className="gallery-thumb__img"
-                loading="lazy"
-              />
-              <span className="gallery-thumb__label">{shot.label}</span>
-            </button>
-          ))}
         </div>
       </div>
 
