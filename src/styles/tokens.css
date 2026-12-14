@@ -44,9 +44,9 @@
   --shadow-xl: 0 8px 0 var(--ink);
 
   /* Layout */
-  --container-max: 1200px;
-  --stage-max: 1280px;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --container-max: 100%;
+  --stage-max: 100%;
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
 
   /* Motion */
   --ease-soothe: cubic-bezier(0.22, 1, 0.36, 1);

@@ -134,8 +134,9 @@
 .hero {
   position: relative;
   overflow: clip;
-  padding-block: clamp(3.5rem, 8.5vh, 6.25rem) clamp(3rem, 7vh, 5rem);
-  min-height: min(640px, calc(100dvh - 76px));
+  padding-block: clamp(4rem, 9vh, 7rem) clamp(3.5rem, 8vh, 6rem);
+  min-height: calc(100dvh - 76px);
+  width: 100%;
   display: flex;
   align-items: center;
 }
@@ -152,27 +153,28 @@
 .hero__content {
   position: relative;
   z-index: 1;
-  max-width: 860px;
+  width: 100%;
+  max-width: 1120px;
   margin-inline: auto;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.45rem;
+  gap: 1.6rem;
 }
 
 .hero__title {
-  font-size: clamp(2.85rem, 6.6vw, 5.2rem);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  max-width: 15ch;
+  font-size: clamp(3.25rem, 7.6vw, 6.8rem);
+  line-height: 1.01;
+  letter-spacing: -0.032em;
+  max-width: 14ch;
 }
 
 .hero__subtitle {
-  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-size: clamp(1.12rem, 1.9vw, 1.45rem);
   line-height: 1.55;
   color: var(--ink-secondary);
-  max-width: 54ch;
+  max-width: 58ch;
 }
 
 .hero__actions {
@@ -228,6 +230,7 @@
 
 .video-stage {
   padding-block: 0 clamp(4.5rem, 9vw, 7.5rem);
+  width: 100%;
 }
 
 .video-stage__viewport {
@@ -239,6 +242,7 @@
 .video-stage__frame {
   position: relative;
   width: 100%;
+  min-height: min(78dvh, 860px);
   aspect-ratio: 16 / 9;
   background-color: var(--auth-bg);
   border: var(--border-w) solid var(--ink);
@@ -317,16 +321,16 @@
 }
 
 .statement-band__heading {
-  font-size: clamp(2rem, 4.2vw, 3.35rem);
-  line-height: 1.08;
+  font-size: clamp(2.4rem, 4.8vw, 4.35rem);
+  line-height: 1.06;
 }
 
 .statement-band__body {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.25rem;
   color: var(--ink-secondary);
-  font-size: 1.02rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
 }
 
 .statement-band__pills {
@@ -359,21 +363,21 @@
 }
 
 .section__title {
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
-  line-height: 1.08;
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1.06;
   max-width: 18ch;
 }
 
 .section__subtitle {
-  max-width: 44ch;
+  max-width: 50ch;
   color: var(--ink-secondary);
-  font-size: 1.02rem;
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
 }
 
 .workspace-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.65fr);
-  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -643,15 +647,15 @@
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 .pillar-card {
-  padding: 1.75rem;
+  padding: clamp(1.75rem, 2.6vw, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.35rem;
+  gap: 1.5rem;
   transition:
     transform var(--dur-med) var(--ease-soothe),
     box-shadow var(--dur-med) var(--ease-soothe);
@@ -716,15 +720,15 @@
 .download-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 .download-card {
-  padding: 1.75rem;
+  padding: clamp(1.75rem, 2.6vw, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.4rem;
   transition:
     transform var(--dur-med) var(--ease-soothe),
     box-shadow var(--dur-med) var(--ease-soothe);
@@ -929,11 +933,11 @@
 }
 
 .footer-wordmark {
-  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(4.2rem, 17vw, 13.5rem);
-  line-height: 0.9;
+  font-size: clamp(4.8rem, 19vw, 18rem);
+  line-height: 0.88;
   letter-spacing: -0.04em;
   color: var(--ink);
   user-select: none;
