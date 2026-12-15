@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ShieldAlert } from 'lucide-react';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 
@@ -121,11 +121,10 @@ export function TermsPage() {
           <section className="legal-matrix" aria-label="Data collection summary">
             <article className="surface-card surface-card--sage legal-matrix__card">
               <h2 className="legal-matrix__heading">What we collect</h2>
-              <ul className="legal-matrix__list">
+              <ul className="legal-matrix__list legal-matrix__list--dots">
                 {COLLECTED_ITEMS.map((item) => (
-                  <li key={item} className="legal-matrix__item">
-                    <Check size={16} className="legal-matrix__icon" aria-hidden="true" />
-                    <span>{item}</span>
+                  <li key={item} className="legal-matrix__dot-item">
+                    {item}
                   </li>
                 ))}
               </ul>

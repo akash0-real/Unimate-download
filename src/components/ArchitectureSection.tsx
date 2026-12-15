@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ARCHITECTURE_PILLARS } from '../data/unimate';
 
 type FlowId = 'all' | 'auth' | 'sse' | 'media';
@@ -222,8 +222,7 @@ export function ArchitectureSection() {
                 <ul className="pillar-card__points">
                   {pillar.points.map((point) => (
                     <li key={point} className="pillar-card__point">
-                      <Check size={15} className="tour-info__icon" aria-hidden="true" />
-                      <span>{point}</span>
+                      {point}
                     </li>
                   ))}
                 </ul>
