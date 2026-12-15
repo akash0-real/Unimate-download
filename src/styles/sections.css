@@ -223,29 +223,33 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Full-Viewport Video Stage (scroll-linked expansion)                        */
+/* Full-Viewport Video Stage (Editorial Ink backdrop + dynamic 16:9 sizing)   */
 /* -------------------------------------------------------------------------- */
 
 .video-stage {
-  padding-block: 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
   width: 100%;
+  background-color: var(--ink);
+  border-top: var(--border-w) solid var(--ink);
+  border-bottom: var(--border-w) solid var(--ink);
 }
 
 .video-stage__viewport {
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .video-stage__frame {
   position: relative;
-  width: 100%;
-  min-height: min(78dvh, 860px);
+  width: min(100%, calc((100dvh - 140px) * 16 / 9));
   aspect-ratio: 16 / 9;
-  background-color: var(--auth-bg);
-  border: var(--border-w) solid var(--ink);
+  padding: clamp(0.4rem, 0.8vw, 0.75rem);
+  background-color: var(--surface);
+  border: var(--border-w) solid var(--cream-bg);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: 0 8px 0 var(--terracotta);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -257,7 +261,10 @@
 .video-stage__video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--divider);
+  background-color: var(--cream-bg);
 }
 
 .video-stage__blank {
