@@ -1,18 +1,26 @@
-export function SiteFooter() {
+interface SiteFooterProps {
+  isSubpage?: boolean;
+}
+
+export function SiteFooter({ isSubpage = false }: SiteFooterProps) {
+  const prefix = isSubpage ? './index.html' : '';
+
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a href="#top" className="brand-link">
+            <a href={isSubpage ? './index.html' : '#top'} className="brand-link">
               <img
                 src="./assets/icon.svg"
                 alt=""
                 className="brand-link__icon"
-                width={32}
-                height={32}
+                width={44}
+                height={34}
               />
-              <span>UniMate.</span>
+              <span>
+                UniMate<span className="brand-dot">.</span>
+              </span>
             </a>
             <p className="footer-brand__desc">
               Verified campus collaboration OS built in Rust. Human-only workspaces isolated to
@@ -24,17 +32,17 @@ export function SiteFooter() {
             <h3 className="footer-col__heading">Product</h3>
             <ul className="footer-col__list">
               <li>
-                <a href="#demo" className="footer-col__link">
+                <a href={`${prefix}#demo`} className="footer-col__link">
                   Product video
                 </a>
               </li>
               <li>
-                <a href="#workflows" className="footer-col__link">
+                <a href={`${prefix}#workflows`} className="footer-col__link">
                   Workspace screens
                 </a>
               </li>
               <li>
-                <a href="#architecture" className="footer-col__link">
+                <a href={`${prefix}#architecture`} className="footer-col__link">
                   Architecture
                 </a>
               </li>
@@ -45,17 +53,17 @@ export function SiteFooter() {
             <h3 className="footer-col__heading">Downloads</h3>
             <ul className="footer-col__list">
               <li>
-                <a href="#download" className="footer-col__link">
+                <a href={`${prefix}#download`} className="footer-col__link">
                   Linux x86_64
                 </a>
               </li>
               <li>
-                <a href="#download" className="footer-col__link">
+                <a href={`${prefix}#download`} className="footer-col__link">
                   macOS Apple Silicon
                 </a>
               </li>
               <li>
-                <a href="#download" className="footer-col__link">
+                <a href={`${prefix}#download`} className="footer-col__link">
                   Windows x86_64
                 </a>
               </li>
@@ -66,17 +74,22 @@ export function SiteFooter() {
             <h3 className="footer-col__heading">Legal and Privacy</h3>
             <ul className="footer-col__list">
               <li>
-                <a href="#terms" className="footer-col__link">
+                <a href="./terms.html" className="footer-col__link">
                   Terms and Conditions
                 </a>
               </li>
               <li>
-                <a href="#terms" className="footer-col__link">
-                  No-AI Data Pledge
+                <a href="./terms.html#what-we-collect" className="footer-col__link">
+                  What We Collect
                 </a>
               </li>
               <li>
-                <a href="#terms" className="footer-col__link">
+                <a href="./terms.html#no-ai" className="footer-col__link">
+                  Zero-AI Data Pledge
+                </a>
+              </li>
+              <li>
+                <a href="./terms.html#email-privacy" className="footer-col__link">
                   Campus Email Privacy
                 </a>
               </li>
@@ -85,7 +98,7 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-wordmark" aria-hidden="true">
-          UniMate.
+          UniMate<span className="brand-dot">.</span>
         </div>
 
         <div className="footer-bottom">

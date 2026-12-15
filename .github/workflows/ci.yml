@@ -43,5 +43,6 @@ jobs:
       - name: Verify build output
         run: |
           test -f dist/index.html
+          test -f dist/terms.html
           test -d dist/screenshots
           test -d dist/assets

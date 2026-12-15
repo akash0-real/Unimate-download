@@ -9,6 +9,12 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       sourcemap: false,
+      rollupOptions: {
+        input: {
+          main: 'index.html',
+          terms: 'terms.html',
+        },
+      },
     },
   };
 });

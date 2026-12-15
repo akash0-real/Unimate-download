@@ -1,17 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 
-const NAV_ITEMS = [
-  { href: '#demo', label: 'Demo' },
-  { href: '#workflows', label: 'Workflows' },
-  { href: '#architecture', label: 'Architecture' },
-  { href: '#download', label: 'Download' },
-  { href: '#terms', label: 'Terms' },
-];
+interface SiteHeaderProps {
+  isSubpage?: boolean;
+}
 
-export function SiteHeader() {
+export function SiteHeader({ isSubpage = false }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const prefix = isSubpage ? './index.html' : '';
+  const navItems = [
+    { href: `${prefix}#demo`, label: 'Demo' },
+    { href: `${prefix}#workflows`, label: 'Workflows' },
+    { href: `${prefix}#architecture`, label: 'Architecture' },
+    { href: `${prefix}#download`, label: 'Download' },
+    { href: './terms.html', label: 'Terms', active: isSubpage },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,27 +30,41 @@ export function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
-        <a href="#top" className="brand-link" aria-label="UniMate home">
+        <a
+          href={isSubpage ? './index.html' : '#top'}
+          className="brand-link"
+          aria-label="UniMate home"
+        >
           <img
             src="./assets/icon.svg"
             alt=""
             className="brand-link__icon"
-            width={34}
-            height={34}
+            width={46}
+            height={36}
           />
-          <span>UniMate.</span>
+          <span>
+            UniMate<span className="brand-dot">.</span>
+          </span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={`nav-link${item.active ? ' nav-link--active' : ''}`}
+              aria-current={item.active ? 'page' : undefined}
+            >
               {item.label}
             </a>
           ))}
         </nav>
 
         <div className="header-actions">
-          <a href="#download" className="btn btn--primary btn--sm header-actions__desktop">
+          <a
+            href={`${prefix}#download`}
+            className="btn btn--primary btn--sm header-actions__desktop"
+          >
             <Download size={16} aria-hidden="true" />
             <span>Download</span>
           </a>
@@ -66,9 +85,9 @@ export function SiteHeader() {
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile">
           <div className="mobile-nav__list">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
-                key={item.href}
+                key={item.label}
                 href={item.href}
                 className="mobile-nav__link"
                 onClick={() => setMenuOpen(false)}
@@ -77,7 +96,7 @@ export function SiteHeader() {
               </a>
             ))}
             <a
-              href="#download"
+              href={`${prefix}#download`}
               className="btn btn--primary"
               onClick={() => setMenuOpen(false)}
             >

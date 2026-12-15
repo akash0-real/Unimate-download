@@ -37,9 +37,14 @@
 }
 
 .brand-link__icon {
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 36px;
+  object-fit: contain;
   flex-shrink: 0;
+}
+
+.brand-dot {
+  color: var(--terracotta);
 }
 
 .nav-links {
@@ -61,7 +66,8 @@
     border-color var(--dur-fast) var(--ease-soothe);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link--active {
   color: var(--ink);
   background-color: var(--surface);
   border-color: var(--ink);
@@ -819,96 +825,170 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Terms and Data Commitments                                                 */
+/* Dedicated Legal & Terms Page (terms.html)                                  */
 /* -------------------------------------------------------------------------- */
 
-.terms-section {
-  background-color: var(--cream-bg);
+.legal-page {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem);
+}
+
+.legal-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
   border-bottom: var(--border-w) solid var(--divider);
 }
 
-.terms-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--col-gap);
+.legal-back-btn {
+  margin-bottom: 0.25rem;
 }
 
-.terms-card {
-  padding: clamp(1.5rem, 2.2vw, 2.1rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
+.legal-hero__title {
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  max-width: 18ch;
 }
 
-.terms-card__title {
-  font-size: 1.28rem;
-  line-height: 1.2;
-}
-
-.terms-card__summary {
-  font-size: 0.92rem;
+.legal-hero__subtitle {
+  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
   color: var(--ink-secondary);
+  max-width: 68ch;
   line-height: 1.55;
 }
 
-.terms-footer-bar {
-  margin-top: var(--col-gap);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.terms-footer-bar__note {
+.legal-hero__meta {
   font-size: 0.88rem;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 
-.terms-dialog {
-  width: min(92vw, 820px);
+.legal-matrix {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--col-gap);
 }
 
-.terms-dialog__body {
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  max-height: 72dvh;
-  overflow-y: auto;
+.legal-matrix__card {
+  padding: clamp(1.75rem, 2.8vw, 2.5rem);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.terms-dialog__intro {
-  font-size: 0.96rem;
-  color: var(--ink-secondary);
+.legal-matrix__heading {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  line-height: 1.15;
 }
 
-.terms-dialog__list {
+.legal-matrix__list {
+  list-style: none;
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 0.85rem;
 }
 
-.terms-dialog__item {
-  display: list-item;
+.legal-matrix__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
-.terms-dialog__clause-title {
-  font-size: 1.1rem;
-  margin-bottom: 0.35rem;
+.legal-matrix__icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--ink);
 }
 
-.terms-dialog__clause-text {
-  font-size: 0.92rem;
+.legal-body {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.58fr);
+  gap: var(--col-gap);
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: 96px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.legal-toc__heading {
+  font-size: 1.2rem;
+}
+
+.legal-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.legal-toc__link {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.35;
+  transition: color var(--dur-fast) var(--ease-soothe);
+}
+
+.legal-toc__link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-clauses {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.legal-clause {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  scroll-margin-top: 96px;
+}
+
+.legal-clause__title {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  margin-bottom: 0.95rem;
+}
+
+.legal-clause__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.legal-clause__text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
 }
 
 @media (max-width: 960px) {
-  .terms-grid {
+  .legal-matrix,
+  .legal-body {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-toc {
+    position: static;
   }
 }
 

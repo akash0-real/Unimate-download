@@ -6,7 +6,6 @@ import { StatementBand } from './components/StatementBand';
 import { WorkflowShowcase } from './components/WorkflowShowcase';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { DownloadSection } from './components/DownloadSection';
-import { TermsSection } from './components/TermsSection';
 import { SiteFooter } from './components/SiteFooter';
 
 export function App() {
@@ -23,7 +22,6 @@ export function App() {
         <WorkflowShowcase />
         <ArchitectureSection />
         <DownloadSection />
-        <TermsSection />
       </main>
       <SiteFooter />
     </MotionConfig>

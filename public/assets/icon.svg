@@ -1,6 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="UniMate">
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="#f7f3ee" stroke="#141413" stroke-width="8"/>
-  <rect x="20" y="20" width="88" height="88" rx="18" fill="#9ab8bc" stroke="#141413" stroke-width="6"/>
-  <path d="M40 42v27c0 13 10 21 24 21s24-8 24-21V42" fill="none" stroke="#141413" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="96" cy="34" r="9" fill="#d97757" stroke="#141413" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 184" fill="none" role="img" aria-label="UniMate logo">
+  <!-- Outer dark ink book cover + bottom spine notch -->
+  <path
+    d="M18 36C18 31.58 21.58 28 26 28H64C88 28 106 34 120 42C134 34 152 28 176 28H214C218.42 28 222 31.58 222 36V146C222 150.42 218.42 154 214 154H139L134 162C132.4 164.6 129.6 166 126.5 166H113.5C110.4 166 107.6 164.6 106 162L101 154H26C21.58 154 18 150.42 18 146V36Z"
+    fill="#141413"
+  />
+
+  <!-- Outer stacked page rim (left & right) -->
+  <path
+    d="M28 24C56 24 88 28 120 44C152 28 184 24 212 24V142C182 142 150 144 120 154C90 144 58 142 28 142V24Z"
+    fill="#f1eee8"
+    stroke="#141413"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left open page (warm paper surface) -->
+  <path
+    d="M36 16C66 16 96 22 120 38V148C94 138 64 134 36 134V16Z"
+    fill="#fdfbf8"
+    stroke="#141413"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right open page (UniMate sage) -->
+  <path
+    d="M204 16C174 16 144 22 120 38V148C146 138 176 134 204 134V16Z"
+    fill="#9ab8bc"
+    stroke="#141413"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left page Campus Card avatar & editorial lines -->
+  <circle cx="64" cy="48" r="14" stroke="#141413" stroke-width="3.6" fill="#fdfbf8" />
+  <circle cx="64" cy="44.2" r="4.4" stroke="#141413" stroke-width="3.2" />
+  <path
+    d="M54.8 57.6C56.8 53.6 60.1 51.6 64 51.6C67.9 51.6 71.2 53.6 73.2 57.6"
+    stroke="#141413"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M84 42L106 48M84 50L104 56M84 58L98 62"
+    stroke="#141413"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M50 72C64 72 76 74 87 78M50 80C64 80 75 82 85 85.5M50 88C59 88 67 89.2 74 91.5"
+    stroke="#141413"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M50 100V122C66 122 81 124 94 128"
+    stroke="#141413"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right page workspace architectural lines -->
+  <path
+    d="M138 56V42C156 36 172 34 188 33V88"
+    stroke="#141413"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M154 88C166 86 177 85 188 85M154 98L165 96.5V125M173 112H189"
+    stroke="#141413"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center terracotta archway + doorway -->
+  <path
+    d="M94 128V84C94 69.64 105.64 58 120 58C134.36 58 146 69.64 146 84V128L135 122V85C135 76.72 128.28 70 120 70C111.72 70 105 76.72 105 85V122L94 128Z"
+    fill="#d97757"
+    stroke="#141413"
+    stroke-width="4.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Warm open doorway interior -->
+  <path
+    d="M105 122V85C105 76.72 111.72 70 120 70C128.28 70 135 76.72 135 85V122L120 128L105 122Z"
+    fill="#fdfbf8"
+  />
+  <path
+    d="M105 122V85C105 76.72 111.72 70 120 70C128.28 70 135 76.72 135 85V122"
+    stroke="#141413"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- Two student silhouettes walking together inside the archway -->
+  <!-- Left student with backpack -->
+  <circle cx="114.2" cy="94.5" r="2.7" fill="#141413" />
+  <path
+    d="M109.2 101.2C109.2 99.6 110.3 98.6 111.8 98.6H115.6C116.8 98.6 117.7 99.4 118 100.6L119.5 106.2L117.6 106.9L116.5 103.2V110.2L118.4 118.4H116L114.3 111.8L111.8 118.4H109.4L112 109.2V104.8H110.2C109.5 104.8 109.2 104.3 109.2 103.5V101.2Z"
+    fill="#141413"
+  />
+  <!-- Right student -->
+  <circle cx="126.2" cy="95.4" r="2.6" fill="#141413" />
+  <path
+    d="M124.2 99.4H128C129.1 99.4 129.9 100.1 130.3 101.2L132 106.4L130.2 107.1L128.9 103.5L130.5 111.8H128.4L130.1 118.4H127.8L126.2 112.2L124.4 118.4H122.1L124 111.8H122L123.6 103.6L121.8 106.8L120.2 105.8L122.7 100.8C123.1 99.9 123.6 99.4 124.2 99.4Z"
+    fill="#141413"
+  />
 </svg>

@@ -43,7 +43,7 @@ export function DownloadSection() {
           <p className="section__subtitle">
             Each {UNIMATE_VERSION} package includes the native desktop app and companion web client.
             By downloading or signing in, you agree to the{' '}
-            <a href="#terms" className="inline-link">
+            <a href="./terms.html" className="inline-link">
               Terms and Conditions
             </a>
             .
