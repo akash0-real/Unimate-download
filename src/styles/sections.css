@@ -1288,6 +1288,16 @@
   text-align: center;
 }
 
+.footer-wordmark__u {
+  display: inline-block;
+  transform-origin: center 54%;
+  transition: transform 720ms var(--ease-soothe);
+}
+
+.footer-wordmark__u--flipped {
+  transform: rotate(180deg);
+}
+
 .footer-bottom {
   margin-top: 1.75rem;
   display: flex;
@@ -1310,7 +1320,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .workspace-item__collapse {
+  .workspace-item__collapse,
+  .footer-wordmark__u {
     transition: none;
   }
 }

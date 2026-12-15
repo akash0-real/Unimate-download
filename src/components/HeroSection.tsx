@@ -41,8 +41,8 @@ export function HeroSection({ motionPaused, onToggleMotion }: HeroSectionProps) 
               <span>Download for {primaryTarget.name}</span>
             </a>
 
-            <a href="#workflows" className="btn btn--lg">
-              <span>Browse screens</span>
+            <a href="#architecture" className="btn btn--lg">
+              <span>View architecture</span>
             </a>
           </div>
 

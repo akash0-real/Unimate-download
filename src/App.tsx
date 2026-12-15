@@ -29,7 +29,7 @@ export function App() {
         <ArchitectureSection />
         <DownloadSection />
       </main>
-      <SiteFooter />
+      <SiteFooter motionPaused={motionPaused} />
     </MotionConfig>
   );
 }

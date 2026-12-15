@@ -1,9 +1,69 @@
+import { useEffect, useRef, useState } from 'react';
+
 interface SiteFooterProps {
   isSubpage?: boolean;
+  motionPaused?: boolean;
 }
 
-export function SiteFooter({ isSubpage = false }: SiteFooterProps) {
+export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFooterProps) {
   const prefix = isSubpage ? './index.html' : '';
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
+  const [uFlipped, setUFlipped] = useState(false);
+
+  useEffect(() => {
+    const el = wordmarkRef.current;
+    if (!el) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || motionPaused) {
+      return;
+    }
+
+    let inView = false;
+    let settleTimer: number | undefined;
+
+    const scheduleFlip = () => {
+      window.clearTimeout(settleTimer);
+      if (!inView) return;
+      // Flip the "U" upside down once scrolling has been static at the footer
+      settleTimer = window.setTimeout(() => {
+        if (inView) {
+          setUFlipped(true);
+        }
+      }, 650);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) {
+          scheduleFlip();
+        } else {
+          window.clearTimeout(settleTimer);
+          setUFlipped(false);
+        }
+      },
+      { threshold: 0.55 },
+    );
+
+    const onScroll = () => {
+      if (inView) {
+        scheduleFlip();
+      }
+    };
+
+    observer.observe(el);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      window.clearTimeout(settleTimer);
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [motionPaused]);
+
+  const showFlipped = uFlipped && !motionPaused;
 
   return (
     <footer className="site-footer">
@@ -97,12 +157,15 @@ export function SiteFooter({ isSubpage = false }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="footer-wordmark" aria-hidden="true">
-          UniMate<span className="brand-dot">.</span>
+        <div ref={wordmarkRef} className="footer-wordmark" aria-hidden="true">
+          <span className={`footer-wordmark__u${showFlipped ? ' footer-wordmark__u--flipped' : ''}`}>
+            U
+          </span>
+          niMate<span className="brand-dot">.</span>
         </div>
 
         <div className="footer-bottom">
-          <span>UniMate, Verified Campus Collaboration OS</span>
+          <span>© 2026-27 UniMate. All rights reserved.</span>
           <span>Human-only campus workspaces. Never used for AI training.</span>
         </div>
       </div>
