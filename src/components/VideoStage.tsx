@@ -44,19 +44,19 @@ export function VideoStage({ motionPaused }: VideoStageProps) {
     }
   }, [shouldPause]);
 
-  // Scrub from when the dark monolith peeks up at the bottom of the hero until it fills the viewport
+  // Complete the expansion as the dark monolith enters the viewport, well before the next section
   const { scrollYProgress } = useScroll({
     target: stageRef,
-    offset: ['start end', 'center center'],
+    offset: ['start 96%', 'start 22%'],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 26,
-    mass: 0.28,
+    stiffness: 185,
+    damping: 28,
+    mass: 0.2,
   });
 
-  // Exact Antigravity-style reveal: dark rounded monolith starts narrower (~0.56) and expands to full width (1.0)
+  // Antigravity-style reveal: dark rounded monolith starts narrower (~0.56) and expands to full width (1.0)
   const scale = useTransform(smoothProgress, [0, 1], [0.56, 1]);
   const borderRadius = useTransform(smoothProgress, [0, 1], [36, 22]);
 
