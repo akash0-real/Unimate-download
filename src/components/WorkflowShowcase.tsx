@@ -39,7 +39,11 @@ export function WorkflowShowcase() {
   };
 
   return (
-    <section id="workflows" className="section" aria-labelledby="workflows-heading">
+    <section
+      id="workflows"
+      className="section workspace-section"
+      aria-labelledby="workflows-heading"
+    >
       <div className="container container--wide">
         <div className="section__header">
           <h2 id="workflows-heading" className="section__title">

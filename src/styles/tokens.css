@@ -4,9 +4,12 @@
 :root {
   /* Core Palette (warm paper-tinted surface instead of pure #fff) */
   --cream-bg: #f7f3ee;
+  --cream-muted: #c9c2b8;
   --auth-bg: #faf8f5;
   --surface: #fdfbf8;
   --ink: #141413;
+  --ink-elevated: #1f1e1c;
+  --ink-border: #33312d;
   --ink-secondary: #4a4640;
   --ink-muted: #6f6a62;
   --ink-subtle: #999288;
