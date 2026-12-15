@@ -1278,24 +1278,47 @@
 
 .footer-wordmark {
   margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding-top: 0.12em;
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: clamp(4.8rem, 19vw, 18rem);
-  line-height: 0.88;
+  line-height: 0.92;
   letter-spacing: -0.04em;
   color: var(--ink);
   user-select: none;
   text-align: center;
+  overflow: hidden;
 }
 
-.footer-wordmark__u {
+.footer-wordmark__char {
   display: inline-block;
-  transform-origin: center 54%;
-  transition: transform 720ms var(--ease-soothe);
+  opacity: 0;
+  transform: translateY(34%);
+  transition:
+    transform 560ms var(--ease-soothe),
+    opacity 420ms var(--ease-soothe),
+    color var(--dur-fast) var(--ease-soothe);
 }
 
-.footer-wordmark__u--flipped {
-  transform: rotate(180deg);
+.footer-wordmark--visible .footer-wordmark__char {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-wordmark__dot {
+  transform: translateY(-28%) scale(0.7);
+}
+
+.footer-wordmark--visible .footer-wordmark__dot {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.footer-wordmark--visible .footer-wordmark__char:hover {
+  transition-delay: 0ms !important;
+  transition-duration: 180ms;
+  transform: translateY(-0.06em);
+  color: var(--terracotta);
 }
 
 .footer-bottom {
@@ -1321,7 +1344,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .workspace-item__collapse,
-  .footer-wordmark__u {
+  .footer-wordmark__char {
     transition: none;
+    opacity: 1;
+    transform: none;
   }
 }

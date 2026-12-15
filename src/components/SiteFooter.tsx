@@ -5,10 +5,12 @@ interface SiteFooterProps {
   motionPaused?: boolean;
 }
 
+const WORDMARK_LETTERS = ['U', 'n', 'i', 'M', 'a', 't', 'e'];
+
 export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFooterProps) {
   const prefix = isSubpage ? './index.html' : '';
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
-  const [uFlipped, setUFlipped] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = wordmarkRef.current;
@@ -19,51 +21,23 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
       return;
     }
 
-    let inView = false;
-    let settleTimer: number | undefined;
-
-    const scheduleFlip = () => {
-      window.clearTimeout(settleTimer);
-      if (!inView) return;
-      // Flip the "U" upside down once scrolling has been static at the footer
-      settleTimer = window.setTimeout(() => {
-        if (inView) {
-          setUFlipped(true);
-        }
-      }, 650);
-    };
-
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        inView = Boolean(entry?.isIntersecting);
-        if (inView) {
-          scheduleFlip();
+        if (entry?.isIntersecting) {
+          setRevealed(true);
         } else {
-          window.clearTimeout(settleTimer);
-          setUFlipped(false);
+          setRevealed(false);
         }
       },
-      { threshold: 0.55 },
+      { threshold: 0.35 },
     );
 
-    const onScroll = () => {
-      if (inView) {
-        scheduleFlip();
-      }
-    };
-
     observer.observe(el);
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => {
-      window.clearTimeout(settleTimer);
-      observer.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => observer.disconnect();
   }, [motionPaused]);
 
-  const showFlipped = uFlipped && !motionPaused;
+  const isVisible = revealed || motionPaused;
 
   return (
     <footer className="site-footer">
@@ -157,11 +131,26 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
           </div>
         </div>
 
-        <div ref={wordmarkRef} className="footer-wordmark" aria-hidden="true">
-          <span className={`footer-wordmark__u${showFlipped ? ' footer-wordmark__u--flipped' : ''}`}>
-            U
+        <div
+          ref={wordmarkRef}
+          className={`footer-wordmark${isVisible ? ' footer-wordmark--visible' : ''}`}
+          aria-hidden="true"
+        >
+          {WORDMARK_LETTERS.map((char, idx) => (
+            <span
+              key={`${char}-${idx}`}
+              className="footer-wordmark__char"
+              style={{ transitionDelay: `${idx * 42}ms` }}
+            >
+              {char}
+            </span>
+          ))}
+          <span
+            className="footer-wordmark__char footer-wordmark__dot brand-dot"
+            style={{ transitionDelay: `${WORDMARK_LETTERS.length * 42 + 60}ms` }}
+          >
+            .
           </span>
-          niMate<span className="brand-dot">.</span>
         </div>
 
         <div className="footer-bottom">
