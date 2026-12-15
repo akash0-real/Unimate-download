@@ -1,55 +1,297 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { ARCHITECTURE_PILLARS } from '../data/unimate';
 
-type DiagramView = 'topology' | 'sequence' | 'invariants';
+type DiagramView = 'blueprint' | 'sequence' | 'invariants';
 type FlowId = 'all' | 'auth' | 'sse' | 'media';
 
-interface FlowFilter {
-  id: FlowId;
-  label: string;
-  caption: string;
-  activeNodes: string[];
+interface BlueprintNode {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  sub: string;
+  badge: string;
+  accent: 'cream' | 'sage' | 'sand' | 'terracotta';
+  cratePath: string;
+  inspector: string;
 }
 
-const FLOW_FILTERS: FlowFilter[] = [
+interface BlueprintWire {
+  id: string;
+  d: string;
+  from: string;
+  to: string;
+  flows: FlowId[];
+  color: 'sage' | 'terracotta' | 'cream';
+  dur: string;
+  label?: { x: number; y: number; text: string };
+}
+
+const NODES: BlueprintNode[] = [
+  {
+    id: 'desktop',
+    x: 34,
+    y: 78,
+    w: 208,
+    h: 94,
+    title: 'Native Desktop',
+    sub: 'egui 0.31 · eframe · Tokio',
+    badge: '60+ FPS',
+    accent: 'cream',
+    cratePath: 'apps/desktop',
+    inspector:
+      'Immediate-mode Rust GUI backed by a multi-threaded Tokio TaskSpawner; mpsc::Sender<AppEvent> + ctx.request_repaint() keeps frames non-blocking.',
+  },
+  {
+    id: 'web',
+    x: 34,
+    y: 258,
+    w: 208,
+    h: 94,
+    title: 'Web & Mobile PWA',
+    sub: 'Vanilla ES · SW v20',
+    badge: '0 DEPS',
+    accent: 'sage',
+    cratePath: 'apps/web',
+    inspector:
+      'Zero-dependency Progressive Web App served directly at /web/ with full desktop parity, installable mobile shell, and live SSE event stream.',
+  },
+  {
+    id: 'core',
+    x: 306,
+    y: 162,
+    w: 196,
+    h: 108,
+    title: 'unimate-core',
+    sub: 'reqwest · rustls-tls',
+    badge: 'SHARED',
+    accent: 'sand',
+    cratePath: 'crates/unimate-core',
+    inspector:
+      'Single source of truth for camelCase Serde models, .edu/.ac.in validation, bundled /api/colleges domain matching, and SessionStore.',
+  },
+  {
+    id: 'api',
+    x: 572,
+    y: 44,
+    w: 224,
+    h: 96,
+    title: 'Axum 0.8 + AuthUser',
+    sub: 'Argon2id · HS256 JWT',
+    badge: 'ISOLATED',
+    accent: 'cream',
+    cratePath: 'backend/src/auth_jwt.rs',
+    inspector:
+      'Verifies HS256 JWT + live users.token_version on every request, enforces campus_domain isolation, sliding-window RateLimiter, and CSP/HSTS.',
+  },
+  {
+    id: 'sse',
+    x: 572,
+    y: 168,
+    w: 224,
+    h: 96,
+    title: 'EventHub (SSE)',
+    sub: 'GET /api/events',
+    badge: 'LIVE PUSH',
+    accent: 'sage',
+    cratePath: 'backend/src/events.rs',
+    inspector:
+      'Broadcasts DMs, Study Desk check-ins, Unblock claims, and Ship Room updates with zero polling; watch::Sender<bool> drains cleanly on SIGTERM.',
+  },
+  {
+    id: 'media',
+    x: 572,
+    y: 292,
+    w: 224,
+    h: 96,
+    title: 'Media Signer',
+    sub: 'S3 / R2 SigV4 · HMAC',
+    badge: 'NOSNIFF',
+    accent: 'terracotta',
+    cratePath: 'backend/src/media.rs',
+    inspector:
+      'Issues pure-Rust SigV4 presigned URLs or HMAC local vault tickets and validates PNG/JPEG/WebP magic bytes (<= 2 MB) before serving.',
+  },
+  {
+    id: 'sqlite',
+    x: 868,
+    y: 44,
+    w: 218,
+    h: 96,
+    title: 'SQLite WAL Pool',
+    sub: 'Arc<[Connection; 4]>',
+    badge: 'WAL',
+    accent: 'cream',
+    cratePath: 'backend/src/db.rs',
+    inspector:
+      '4-connection WAL pool offloaded via Db::run_blocking (tokio::task::spawn_blocking) with scheduled zero-downtime VACUUM INTO snapshots.',
+  },
+  {
+    id: 'postgres',
+    x: 868,
+    y: 168,
+    w: 218,
+    h: 96,
+    title: 'PgScaleLayer',
+    sub: 'sqlx · GIN · NOTIFY',
+    badge: 'SCALE-OUT',
+    accent: 'sand',
+    cratePath: 'backend/src/pg.rs',
+    inspector:
+      'Incremental PostgreSQL bridge adding privacy-aware tsvector/GIN directory search and LISTEN/NOTIFY cross-replica SSE fan-out.',
+  },
+  {
+    id: 'bucket',
+    x: 868,
+    y: 292,
+    w: 218,
+    h: 96,
+    title: 'Object Vault & Ops',
+    sub: 'S3 / R2 · /metrics',
+    badge: 'OBSERVED',
+    accent: 'terracotta',
+    cratePath: 'backend/src/metrics.rs',
+    inspector:
+      'Stores verified avatars with nosniff headers alongside /healthz deep readiness probes and Prometheus /metrics telemetry.',
+  },
+];
+
+const WIRES: BlueprintWire[] = [
+  {
+    id: 'desktop-core',
+    d: 'M 242 125 C 276 125, 274 200, 306 200',
+    from: 'desktop',
+    to: 'core',
+    flows: ['all', 'auth', 'media'],
+    color: 'cream',
+    dur: '2.4s',
+  },
+  {
+    id: 'web-core',
+    d: 'M 242 305 C 276 305, 274 232, 306 232',
+    from: 'web',
+    to: 'core',
+    flows: ['all', 'auth', 'media'],
+    color: 'sage',
+    dur: '2.6s',
+  },
+  {
+    id: 'core-api',
+    d: 'M 502 198 C 538 198, 536 92, 572 92',
+    from: 'core',
+    to: 'api',
+    flows: ['all', 'auth'],
+    color: 'cream',
+    dur: '2.1s',
+    label: { x: 536, y: 122, text: 'JWT' },
+  },
+  {
+    id: 'core-sse',
+    d: 'M 502 216 L 572 216',
+    from: 'core',
+    to: 'sse',
+    flows: ['all', 'sse'],
+    color: 'sage',
+    dur: '1.8s',
+    label: { x: 537, y: 206, text: 'SSE' },
+  },
+  {
+    id: 'core-media',
+    d: 'M 502 234 C 538 234, 536 340, 572 340',
+    from: 'core',
+    to: 'media',
+    flows: ['all', 'media'],
+    color: 'terracotta',
+    dur: '2.3s',
+    label: { x: 536, y: 318, text: 'IMG' },
+  },
+  {
+    id: 'api-sqlite',
+    d: 'M 796 92 L 868 92',
+    from: 'api',
+    to: 'sqlite',
+    flows: ['all', 'auth'],
+    color: 'cream',
+    dur: '1.7s',
+    label: { x: 832, y: 82, text: 'WAL' },
+  },
+  {
+    id: 'api-pg',
+    d: 'M 796 106 C 834 106, 830 202, 868 202',
+    from: 'api',
+    to: 'postgres',
+    flows: ['all', 'auth'],
+    color: 'cream',
+    dur: '2.4s',
+  },
+  {
+    id: 'sse-pg',
+    d: 'M 796 216 L 868 216',
+    from: 'sse',
+    to: 'postgres',
+    flows: ['all', 'sse'],
+    color: 'sage',
+    dur: '1.9s',
+    label: { x: 832, y: 206, text: 'NOTIFY' },
+  },
+  {
+    id: 'media-bucket',
+    d: 'M 796 340 L 868 340',
+    from: 'media',
+    to: 'bucket',
+    flows: ['all', 'media'],
+    color: 'terracotta',
+    dur: '2.0s',
+    label: { x: 832, y: 330, text: 'SigV4' },
+  },
+  {
+    id: 'sse-return-desktop',
+    d: 'M 572 204 C 446 42, 300 42, 138 78',
+    from: 'sse',
+    to: 'desktop',
+    flows: ['all', 'sse'],
+    color: 'sage',
+    dur: '3.2s',
+    label: { x: 356, y: 50, text: 'GET /api/events -> mpsc::Sender<AppEvent>' },
+  },
+  {
+    id: 'sse-return-web',
+    d: 'M 572 228 C 440 416, 300 416, 138 352',
+    from: 'sse',
+    to: 'web',
+    flows: ['all', 'sse'],
+    color: 'sage',
+    dur: '3.4s',
+    label: { x: 355, y: 414, text: 'Live SSE fan-out -> /web/ PWA' },
+  },
+];
+
+const FLOW_FILTERS: { id: FlowId; label: string; caption: string }[] = [
   {
     id: 'all',
     label: 'Full stack',
     caption:
-      'Both clients share unimate-core (camelCase Serde + bundled /api/colleges) and talk to Axum 0.8 over HTTPS JSON and SSE.',
-    activeNodes: [
-      'desktop',
-      'web',
-      'core',
-      'api',
-      'sse',
-      'media',
-      'sqlite',
-      'postgres',
-      'bucket',
-    ],
+      'Click any node to inspect its crate and invariants, or trace an individual runtime circuit.',
   },
   {
     id: 'auth',
-    label: 'Auth & campus isolation',
+    label: 'Auth & isolation',
     caption:
-      'AuthUser decodes HS256 JWT, queries live users.token_version for instant revocation, and scopes every SQL predicate to campus_domain.',
-    activeNodes: ['desktop', 'web', 'core', 'api', 'sqlite', 'postgres'],
+      'HS256 JWT + live users.token_version revocation + campus_domain predicate on every SQL query.',
   },
   {
     id: 'sse',
-    label: 'Real-time SSE fan-out',
+    label: 'SSE event fan-out',
     caption:
-      'EventHub streams DMs, Study Desk check-ins, Unblock claims, and Ship Room milestones over GET /api/events with optional PG LISTEN/NOTIFY.',
-    activeNodes: ['desktop', 'web', 'sse', 'postgres'],
+      'Zero-polling real-time delivery over GET /api/events with optional PostgreSQL LISTEN/NOTIFY.',
   },
   {
     id: 'media',
-    label: 'Avatar media pipeline',
+    label: 'Avatar media',
     caption:
-      'Avatars pass PNG/JPEG/WebP magic-byte verification (<= 2 MB) and upload via pure-Rust S3/R2 SigV4 presigned URLs or local HMAC vault.',
-    activeNodes: ['desktop', 'web', 'core', 'api', 'media', 'bucket'],
+      'Magic-byte PNG/JPEG/WebP validation with pure-Rust S3/R2 SigV4 or HMAC-signed local vault.',
   },
 ];
 
@@ -96,11 +338,49 @@ const INVARIANTS = [
   },
 ];
 
+const TELEMETRY_SPECS = [
+  { value: '3 Crates', label: 'Rust Cargo workspace' },
+  { value: '0 Deps', label: 'Web/Mobile PWA bundle' },
+  { value: '4-Conn WAL', label: 'Offloaded SQLite pool' },
+  { value: '44 Tests', label: 'Adversarial security suite' },
+  { value: '60+ FPS', label: 'Non-blocking egui bridge' },
+];
+
+function nodeFill(accent: BlueprintNode['accent']): string {
+  if (accent === 'sage') return '#1c2b2d';
+  if (accent === 'sand') return '#29241d';
+  if (accent === 'terracotta') return '#2d1e19';
+  return '#1f1e1c';
+}
+
+function nodeStroke(accent: BlueprintNode['accent']): string {
+  if (accent === 'sage') return '#9ab8bc';
+  if (accent === 'sand') return '#f4ebd9';
+  if (accent === 'terracotta') return '#d97757';
+  return '#f7f3ee';
+}
+
+function wireStroke(color: BlueprintWire['color']): string {
+  if (color === 'sage') return '#9ab8bc';
+  if (color === 'terracotta') return '#d97757';
+  return '#f7f3ee';
+}
+
 export function ArchitectureSection() {
-  const [view, setView] = useState<DiagramView>('topology');
+  const [view, setView] = useState<DiagramView>('blueprint');
   const [activeFlow, setActiveFlow] = useState<FlowId>('all');
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('api');
+
   const currentFlow = FLOW_FILTERS.find((f) => f.id === activeFlow) ?? FLOW_FILTERS[0];
-  const isNodeActive = (id: string) => currentFlow.activeNodes.includes(id);
+  const selectedNode = NODES.find((n) => n.id === selectedNodeId) ?? NODES[3];
+
+  const activeNodeSet = new Set<string>();
+  WIRES.forEach((w) => {
+    if (w.flows.includes(activeFlow)) {
+      activeNodeSet.add(w.from);
+      activeNodeSet.add(w.to);
+    }
+  });
 
   return (
     <section id="architecture" className="section" aria-labelledby="architecture-heading">
@@ -110,22 +390,22 @@ export function ArchitectureSection() {
             System architecture.
           </h2>
           <p className="section__subtitle">
-            Three Rust crates (unimate-core, unimate-desktop, unimate-server) paired with a
-            zero-dependency /web/ PWA sharing one camelCase HTTP and SSE contract.
+            Three Rust crates and a zero-dependency PWA built around strict campus isolation,
+            non-blocking I/O, and live SSE fan-out.
           </p>
         </div>
 
-        <div className="arch-diagram surface-card" aria-label="UniMate system architecture">
-          <div className="arch-diagram__top">
+        <div className="arch-blueprint" aria-label="UniMate interactive architecture blueprint">
+          <div className="arch-blueprint__header">
             <div className="arch-view-tabs" role="tablist" aria-label="Architecture views">
               <button
                 type="button"
                 role="tab"
-                aria-selected={view === 'topology'}
-                className={`arch-view-tab${view === 'topology' ? ' arch-view-tab--active' : ''}`}
-                onClick={() => setView('topology')}
+                aria-selected={view === 'blueprint'}
+                className={`arch-view-tab${view === 'blueprint' ? ' arch-view-tab--active' : ''}`}
+                onClick={() => setView('blueprint')}
               >
-                System topology
+                Live topology
               </button>
               <button
                 type="button"
@@ -147,177 +427,228 @@ export function ArchitectureSection() {
               </button>
             </div>
 
-            <span className="arch-diagram__stack-meta">
-              Rust 2021 · Axum 0.8 · egui 0.31 · Tokio · SQLite WAL / sqlx PG
-            </span>
+            {view === 'blueprint' && (
+              <div className="arch-diagram__filters" role="tablist" aria-label="Trace circuit">
+                {FLOW_FILTERS.map((flow) => (
+                  <button
+                    key={flow.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeFlow === flow.id}
+                    className={`arch-filter-btn${activeFlow === flow.id ? ' arch-filter-btn--active' : ''}`}
+                    onClick={() => setActiveFlow(flow.id)}
+                  >
+                    {flow.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {view === 'topology' && (
+          {view === 'blueprint' && (
             <>
-              <div className="arch-diagram__toolbar">
-                <p className="arch-diagram__caption">{currentFlow.caption}</p>
-                <div
-                  className="arch-diagram__filters"
-                  role="tablist"
-                  aria-label="Highlight data flow"
+              <div className="arch-canvas-wrap">
+                <svg
+                  className="arch-blueprint-svg"
+                  viewBox="0 0 1120 436"
+                  role="img"
+                  aria-label="Interactive animated UniMate architecture schematic with live data packet flow"
                 >
-                  {FLOW_FILTERS.map((flow) => (
-                    <button
-                      key={flow.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeFlow === flow.id}
-                      className={`arch-filter-btn${activeFlow === flow.id ? ' arch-filter-btn--active' : ''}`}
-                      onClick={() => setActiveFlow(flow.id)}
+                  <defs>
+                    <filter id="packet-glow" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="2.6" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  {/* Subtle tier column headers */}
+                  {[
+                    { x: 138, text: 'CLIENTS' },
+                    { x: 404, text: 'SHARED CRATE' },
+                    { x: 684, text: 'AXUM 0.8 SERVER' },
+                    { x: 977, text: 'PERSISTENCE & OPS' },
+                  ].map((col) => (
+                    <text
+                      key={col.text}
+                      x={col.x}
+                      y={22}
+                      textAnchor="middle"
+                      fontFamily="ui-monospace, monospace"
+                      fontSize="10.5"
+                      fontWeight="700"
+                      letterSpacing="1.6"
+                      fill="#7d776e"
                     >
-                      {flow.label}
-                    </button>
+                      {col.text}
+                    </text>
                   ))}
-                </div>
+
+                  {/* Curved bus wires + live animated data packets */}
+                  {WIRES.map((wire) => {
+                    const active = wire.flows.includes(activeFlow);
+                    const stroke = wireStroke(wire.color);
+                    return (
+                      <g key={wire.id} opacity={active ? 1 : 0.16}>
+                        <path
+                          id={`wire-${wire.id}`}
+                          d={wire.d}
+                          fill="none"
+                          stroke={stroke}
+                          strokeWidth={active ? 2 : 1.4}
+                          strokeDasharray={wire.id.startsWith('sse-return') ? '5 5' : undefined}
+                          strokeOpacity={active ? 0.72 : 0.45}
+                        />
+                        {active && (
+                          <circle
+                            r="4"
+                            fill={stroke}
+                            filter="url(#packet-glow)"
+                            className="arch-packet"
+                          >
+                            <animateMotion
+                              dur={wire.dur}
+                              repeatCount="indefinite"
+                              path={wire.d}
+                            />
+                          </circle>
+                        )}
+                        {wire.label && active && (
+                          <text
+                            x={wire.label.x}
+                            y={wire.label.y}
+                            textAnchor="middle"
+                            fontFamily="ui-monospace, monospace"
+                            fontSize="10"
+                            fontWeight="600"
+                            fill={stroke}
+                          >
+                            {wire.label.text}
+                          </text>
+                        )}
+                      </g>
+                    );
+                  })}
+
+                  {/* Interactive subsystem nodes */}
+                  {NODES.map((node) => {
+                    const active = activeNodeSet.has(node.id);
+                    const selected = selectedNodeId === node.id;
+                    const stroke = nodeStroke(node.accent);
+                    const fill = nodeFill(node.accent);
+
+                    return (
+                      <g
+                        key={node.id}
+                        className="arch-svg-node"
+                        opacity={active ? 1 : 0.28}
+                        onClick={() => setSelectedNodeId(node.id)}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Inspect ${node.title}`}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedNodeId(node.id);
+                          }
+                        }}
+                      >
+                        {/* Hard editorial offset shadow */}
+                        <rect
+                          x={node.x + 4}
+                          y={node.y + 4}
+                          width={node.w}
+                          height={node.h}
+                          rx={14}
+                          fill={selected ? '#d97757' : '#090908'}
+                        />
+                        <rect
+                          x={node.x}
+                          y={node.y}
+                          width={node.w}
+                          height={node.h}
+                          rx={14}
+                          fill={fill}
+                          stroke={selected ? '#d97757' : stroke}
+                          strokeWidth={selected ? 2.6 : 1.8}
+                        />
+                        {/* Top status pill */}
+                        <rect
+                          x={node.x + 14}
+                          y={node.y + 13}
+                          width={node.badge.length * 7.2 + 16}
+                          height={20}
+                          rx={10}
+                          fill={stroke}
+                          fillOpacity="0.16"
+                          stroke={stroke}
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={node.x + 22}
+                          y={node.y + 26.5}
+                          fontFamily="ui-monospace, monospace"
+                          fontSize="9.5"
+                          fontWeight="700"
+                          fill={stroke}
+                        >
+                          {node.badge}
+                        </text>
+                        <text
+                          x={node.x + 14}
+                          y={node.y + 56}
+                          fontFamily="Newsreader, Georgia, serif"
+                          fontWeight="700"
+                          fontSize="16"
+                          fill="#f7f3ee"
+                        >
+                          {node.title}
+                        </text>
+                        <text
+                          x={node.x + 14}
+                          y={node.y + 77}
+                          fontFamily="ui-monospace, monospace"
+                          fontSize="11"
+                          fill="#c9c2b8"
+                        >
+                          {node.sub}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
               </div>
 
-              <div className="arch-flow">
-                <div className="arch-tier">
-                  <div className="arch-tier__label">Clients</div>
-                  <div className="arch-tier__nodes">
-                    <div
-                      className={`arch-node arch-node--surface${isNodeActive('desktop') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">Native Desktop</strong>
-                      <span className="arch-node__meta">egui 0.31 · eframe · Tokio</span>
-                      <span className="arch-node__detail">
-                        TaskSpawner mpsc bridge, in-app toasts &amp; OS alerts
-                      </span>
-                    </div>
-                    <div
-                      className={`arch-node arch-node--sage${isNodeActive('web') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">Web &amp; Mobile PWA</strong>
-                      <span className="arch-node__meta">Vanilla ES · SW v20</span>
-                      <span className="arch-node__detail">
-                        Served at /web/ with full desktop feature parity
-                      </span>
-                    </div>
-                  </div>
+              <div className="arch-inspector">
+                <div className="arch-inspector__head">
+                  <span className="arch-inspector__path">{selectedNode.cratePath}</span>
+                  <strong className="arch-inspector__title">{selectedNode.title}</strong>
+                  <span className="arch-inspector__flow-note">{currentFlow.caption}</span>
                 </div>
-
-                <div className="arch-connector" aria-hidden="true">
-                  <span className="arch-connector__tag">HTTPS JSON</span>
-                  <ArrowRight size={18} />
-                  <span className="arch-connector__tag">SSE stream</span>
-                </div>
-
-                <div className="arch-tier">
-                  <div className="arch-tier__label">Shared Crate</div>
-                  <div className="arch-tier__nodes">
-                    <div
-                      className={`arch-node arch-node--sand${isNodeActive('core') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">unimate-core</strong>
-                      <span className="arch-node__meta">reqwest + rustls-tls</span>
-                      <span className="arch-node__detail">
-                        CamelCase Serde models, .edu validator, /api/colleges matcher, SessionStore
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="arch-connector" aria-hidden="true">
-                  <span className="arch-connector__tag">Bearer JWT</span>
-                  <ArrowRight size={18} />
-                </div>
-
-                <div className="arch-tier">
-                  <div className="arch-tier__label">Axum 0.8 Server</div>
-                  <div className="arch-tier__nodes">
-                    <div
-                      className={`arch-node arch-node--surface${isNodeActive('api') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">REST API + AuthUser</strong>
-                      <span className="arch-node__meta">Argon2id · token_version</span>
-                      <span className="arch-node__detail">
-                        Sliding-window RateLimiter, CSP/HSTS, campus_domain isolation
-                      </span>
-                    </div>
-                    <div
-                      className={`arch-node arch-node--sage${isNodeActive('sse') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">EventHub (SSE)</strong>
-                      <span className="arch-node__meta">GET /api/events</span>
-                      <span className="arch-node__detail">
-                        Push DMs, desks, unblocks; watch::Sender graceful drain
-                      </span>
-                    </div>
-                    <div
-                      className={`arch-node arch-node--terracotta${isNodeActive('media') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">Media Signer</strong>
-                      <span className="arch-node__meta">SigV4 · Local HMAC</span>
-                      <span className="arch-node__detail">
-                        Magic-byte PNG/JPEG/WebP check (&lt;= 2 MB), nosniff
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="arch-connector" aria-hidden="true">
-                  <span className="arch-connector__tag">spawn_blocking</span>
-                  <ArrowRight size={18} />
-                </div>
-
-                <div className="arch-tier">
-                  <div className="arch-tier__label">Storage &amp; Scale-Out</div>
-                  <div className="arch-tier__nodes">
-                    <div
-                      className={`arch-node arch-node--surface${isNodeActive('sqlite') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">SQLite WAL Pool</strong>
-                      <span className="arch-node__meta">Arc&lt;[Connection; 4]&gt;</span>
-                      <span className="arch-node__detail">
-                        Db::run_blocking + scheduled VACUUM INTO snapshots
-                      </span>
-                    </div>
-                    <div
-                      className={`arch-node arch-node--sand${isNodeActive('postgres') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">PgScaleLayer (sqlx)</strong>
-                      <span className="arch-node__meta">GIN FTS · LISTEN/NOTIFY</span>
-                      <span className="arch-node__detail">
-                        Incremental cross-replica SSE fan-out &amp; FTS bridge
-                      </span>
-                    </div>
-                    <div
-                      className={`arch-node arch-node--terracotta${isNodeActive('bucket') ? ' arch-node--active' : ' arch-node--dim'}`}
-                    >
-                      <strong className="arch-node__name">Object Storage</strong>
-                      <span className="arch-node__meta">S3 / R2 · Local Vault</span>
-                      <span className="arch-node__detail">
-                        Presigned uploads + Prometheus /metrics &amp; /healthz
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <p className="arch-inspector__body">{selectedNode.inspector}</p>
               </div>
             </>
           )}
 
           {view === 'sequence' && (
             <div className="arch-sequence-wrap">
-              <p className="arch-diagram__caption">
+              <p className="arch-blueprint__caption">
                 End-to-end non-blocking execution path: egui never waits on network I/O, and the
                 Axum async runtime never blocks on SQLite disk I/O.
               </p>
 
-              <div className="arch-svg-scroll">
+              <div className="arch-canvas-wrap">
                 <svg
-                  className="arch-seq-svg"
+                  className="arch-blueprint-svg"
                   viewBox="0 0 1120 430"
                   role="img"
                   aria-label="Sequence diagram showing non-blocking egui UI thread, Tokio TaskSpawner, Axum AuthUser extractor, SQLite WAL pool via spawn_blocking, and SSE EventHub push"
                 >
                   <defs>
                     <marker
-                      id="arch-arrow"
+                      id="seq-arrow-cream"
                       viewBox="0 0 10 10"
                       refX="8"
                       refY="5"
@@ -325,10 +656,21 @@ export function ArchitectureSection() {
                       markerHeight="7"
                       orient="auto-start-reverse"
                     >
-                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#141413" />
+                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f7f3ee" />
                     </marker>
                     <marker
-                      id="arch-arrow-terra"
+                      id="seq-arrow-sage"
+                      viewBox="0 0 10 10"
+                      refX="8"
+                      refY="5"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9ab8bc" />
+                    </marker>
+                    <marker
+                      id="seq-arrow-terra"
                       viewBox="0 0 10 10"
                       refX="8"
                       refY="5"
@@ -340,13 +682,12 @@ export function ArchitectureSection() {
                     </marker>
                   </defs>
 
-                  {/* Lifelines */}
                   {[
-                    { x: 110, title: 'egui UI Thread', sub: '60+ FPS render loop', fill: '#fdfbf8' },
-                    { x: 335, title: 'TaskSpawner', sub: 'Tokio + UniMateClient', fill: '#f4ebd9' },
-                    { x: 560, title: 'Axum 0.8 + AuthUser', sub: 'JWT + token_version', fill: '#e3edee' },
-                    { x: 785, title: 'SQLite WAL Pool', sub: '4-conn spawn_blocking', fill: '#fdfbf8' },
-                    { x: 1010, title: 'EventHub / PG', sub: 'SSE + LISTEN/NOTIFY', fill: '#f6e7df' },
+                    { x: 110, title: 'egui UI Thread', sub: '60+ FPS render loop', stroke: '#f7f3ee', fill: '#1f1e1c' },
+                    { x: 335, title: 'TaskSpawner', sub: 'Tokio + UniMateClient', stroke: '#f4ebd9', fill: '#29241d' },
+                    { x: 560, title: 'Axum 0.8 + AuthUser', sub: 'JWT + token_version', stroke: '#9ab8bc', fill: '#1c2b2d' },
+                    { x: 785, title: 'SQLite WAL Pool', sub: '4-conn spawn_blocking', stroke: '#f7f3ee', fill: '#1f1e1c' },
+                    { x: 1010, title: 'EventHub / PG', sub: 'SSE + LISTEN/NOTIFY', stroke: '#d97757', fill: '#2d1e19' },
                   ].map((lane) => (
                     <g key={lane.title}>
                       <line
@@ -354,7 +695,7 @@ export function ArchitectureSection() {
                         y1={74}
                         x2={lane.x}
                         y2={410}
-                        stroke="#999288"
+                        stroke="#3a3733"
                         strokeWidth="1.5"
                         strokeDasharray="5 5"
                       />
@@ -365,8 +706,8 @@ export function ArchitectureSection() {
                         height={56}
                         rx={12}
                         fill={lane.fill}
-                        stroke="#141413"
-                        strokeWidth="2"
+                        stroke={lane.stroke}
+                        strokeWidth="1.8"
                       />
                       <text
                         x={lane.x}
@@ -375,7 +716,7 @@ export function ArchitectureSection() {
                         fontFamily="Newsreader, Georgia, serif"
                         fontWeight="700"
                         fontSize="14.5"
-                        fill="#141413"
+                        fill="#f7f3ee"
                       >
                         {lane.title}
                       </text>
@@ -385,110 +726,45 @@ export function ArchitectureSection() {
                         textAnchor="middle"
                         fontFamily="ui-monospace, monospace"
                         fontSize="10.5"
-                        fill="#4a4640"
+                        fill="#c9c2b8"
                       >
                         {lane.sub}
                       </text>
                     </g>
                   ))}
 
-                  {/* Step 1 */}
-                  <line
-                    x1={110}
-                    y1={112}
-                    x2={326}
-                    y2={112}
-                    stroke="#141413"
-                    strokeWidth="2"
-                    markerEnd="url(#arch-arrow)"
-                  />
-                  <text x={222} y={103} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#141413">
+                  <line x1={110} y1={112} x2={326} y2={112} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
+                  <text x={222} y={102} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#f7f3ee">
                     1. spawn async future (zero UI stall)
                   </text>
 
-                  {/* Step 2 */}
-                  <line
-                    x1={335}
-                    y1={154}
-                    x2={551}
-                    y2={154}
-                    stroke="#141413"
-                    strokeWidth="2"
-                    markerEnd="url(#arch-arrow)"
-                  />
-                  <text x={447} y={145} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#141413">
+                  <line x1={335} y1={154} x2={551} y2={154} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
+                  <text x={447} y={144} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#f7f3ee">
                     2. HTTPS JSON + Bearer JWT (rustls)
                   </text>
 
-                  {/* Step 3 */}
-                  <line
-                    x1={560}
-                    y1={196}
-                    x2={776}
-                    y2={196}
-                    stroke="#141413"
-                    strokeWidth="2"
-                    markerEnd="url(#arch-arrow)"
-                  />
-                  <text x={672} y={187} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#141413">
+                  <line x1={560} y1={196} x2={776} y2={196} stroke="#9ab8bc" strokeWidth="2" markerEnd="url(#seq-arrow-sage)" />
+                  <text x={672} y={186} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#9ab8bc">
                     3. AuthUser: verify token_version + campus_domain
                   </text>
 
-                  {/* Step 4 */}
-                  <line
-                    x1={785}
-                    y1={238}
-                    x2={569}
-                    y2={238}
-                    stroke="#141413"
-                    strokeWidth="2"
-                    strokeDasharray="6 4"
-                    markerEnd="url(#arch-arrow)"
-                  />
-                  <text x={672} y={229} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#4a4640">
-                    4. WAL read/write result (offloaded)
+                  <line x1={785} y1={238} x2={569} y2={238} stroke="#c9c2b8" strokeWidth="2" strokeDasharray="6 4" markerEnd="url(#seq-arrow-cream)" />
+                  <text x={672} y={228} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#c9c2b8">
+                    4. WAL read/write result (spawn_blocking)
                   </text>
 
-                  {/* Step 5 */}
-                  <line
-                    x1={560}
-                    y1={282}
-                    x2={1001}
-                    y2={282}
-                    stroke="#d97757"
-                    strokeWidth="2.2"
-                    markerEnd="url(#arch-arrow-terra)"
-                  />
-                  <text x={785} y={273} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fontWeight="600" fill="#b54d2b">
+                  <line x1={560} y1={282} x2={1001} y2={282} stroke="#d97757" strokeWidth="2.2" markerEnd="url(#seq-arrow-terra)" />
+                  <text x={785} y={272} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fontWeight="600" fill="#d97757">
                     5. publish ServerEvent (broadcast + PG NOTIFY)
                   </text>
 
-                  {/* Step 6 */}
-                  <line
-                    x1={1010}
-                    y1={328}
-                    x2={344}
-                    y2={328}
-                    stroke="#d97757"
-                    strokeWidth="2.2"
-                    strokeDasharray="7 4"
-                    markerEnd="url(#arch-arrow-terra)"
-                  />
-                  <text x={672} y={319} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fontWeight="600" fill="#b54d2b">
+                  <line x1={1010} y1={328} x2={344} y2={328} stroke="#9ab8bc" strokeWidth="2.2" strokeDasharray="7 4" markerEnd="url(#seq-arrow-sage)" />
+                  <text x={672} y={318} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fontWeight="600" fill="#9ab8bc">
                     6. SSE stream push on GET /api/events (zero polling)
                   </text>
 
-                  {/* Step 7 */}
-                  <line
-                    x1={335}
-                    y1={374}
-                    x2={119}
-                    y2={374}
-                    stroke="#141413"
-                    strokeWidth="2"
-                    markerEnd="url(#arch-arrow)"
-                  />
-                  <text x={222} y={365} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#141413">
+                  <line x1={335} y1={374} x2={119} y2={374} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
+                  <text x={222} y={364} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.5" fill="#f7f3ee">
                     7. mpsc::Sender&lt;AppEvent&gt; + request_repaint()
                   </text>
                 </svg>
@@ -515,6 +791,15 @@ export function ArchitectureSection() {
               ))}
             </div>
           )}
+
+          <div className="arch-telemetry">
+            {TELEMETRY_SPECS.map((spec) => (
+              <div key={spec.label} className="arch-telemetry__item">
+                <strong className="arch-telemetry__value">{spec.value}</strong>
+                <span className="arch-telemetry__label">{spec.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="pillars-grid">
