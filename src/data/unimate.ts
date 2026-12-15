@@ -7,7 +7,7 @@ export const UNIMATE_VERSION = 'v0.1.0';
  * once your walkthrough recording is ready. When empty, the widescreen
  * Video Stage renders a clean blank placeholder ready for drop-in.
  */
-export const DEMO_VIDEO_SRC = '';
+export const DEMO_VIDEO_SRC = './media/unimate-demo.mp4';
 
 export interface WorkflowShot {
   id: string;

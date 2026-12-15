@@ -50,6 +50,9 @@ export function VideoStage() {
               <video
                 className="video-stage__video"
                 src={DEMO_VIDEO_SRC}
+                autoPlay={!prefersReduced}
+                muted
+                loop
                 controls
                 playsInline
                 preload="metadata"
