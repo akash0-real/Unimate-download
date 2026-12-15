@@ -214,7 +214,10 @@ export const DOWNLOAD_TARGETS: DownloadTarget[] = [
 
 export function detectUserPlatform(): PlatformKey {
   if (typeof navigator === 'undefined') return 'linux';
-  const ua = `${navigator.userAgent} ${navigator.platform ?? ''}`.toLowerCase();
+  const uaDataPlatform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+    '';
+  const ua = `${uaDataPlatform} ${navigator.userAgent} ${navigator.platform ?? ''}`.toLowerCase();
   if (ua.includes('mac')) return 'macos';
   if (ua.includes('win')) return 'windows';
   return 'linux';

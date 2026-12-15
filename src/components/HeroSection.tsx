@@ -36,7 +36,7 @@ export function HeroSection({ motionPaused, onToggleMotion }: HeroSectionProps) 
           </p>
 
           <div className="hero__actions">
-            <a href={primaryTarget.downloadUrl} className="btn btn--primary btn--lg">
+            <a href="#download" className="btn btn--primary btn--lg">
               <Download size={18} aria-hidden="true" />
               <span>Download for {primaryTarget.name}</span>
             </a>
