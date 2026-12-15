@@ -1,12 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Pause, Play } from 'lucide-react';
 import { DOWNLOAD_TARGETS, UNIMATE_VERSION, detectUserPlatform } from '../data/unimate';
 import { KineticField } from './KineticField';
 
-export function HeroSection() {
-  const [motionPaused, setMotionPaused] = useState(false);
+interface HeroSectionProps {
+  motionPaused: boolean;
+  onToggleMotion: () => void;
+}
 
+export function HeroSection({ motionPaused, onToggleMotion }: HeroSectionProps) {
   const primaryTarget = useMemo(() => {
     const platform = detectUserPlatform();
     return DOWNLOAD_TARGETS.find((t) => t.id === platform) ?? DOWNLOAD_TARGETS[0];
@@ -52,8 +55,8 @@ export function HeroSection() {
       <button
         type="button"
         className="motion-toggle"
-        onClick={() => setMotionPaused((prev) => !prev)}
-        aria-label={motionPaused ? 'Play background animation' : 'Pause background animation'}
+        onClick={onToggleMotion}
+        aria-label={motionPaused ? 'Play motion and demo video' : 'Pause motion and demo video'}
       >
         {motionPaused ? (
           <>

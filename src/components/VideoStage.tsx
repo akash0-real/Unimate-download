@@ -1,12 +1,34 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { DEMO_VIDEO_SRC } from '../data/unimate';
 
-export function VideoStage() {
+interface VideoStageProps {
+  motionPaused: boolean;
+}
+
+export function VideoStage({ motionPaused }: VideoStageProps) {
   const hasVideo = DEMO_VIDEO_SRC.trim().length > 0;
   const stageRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReduced = useReducedMotion();
+  const shouldPause = motionPaused || Boolean(prefersReduced);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (shouldPause) {
+      video.pause();
+    } else {
+      const playPromise = video.play();
+      if (playPromise) {
+        playPromise.catch(() => {
+          // Autoplay blocked by browser policy
+        });
+      }
+    }
+  }, [shouldPause]);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -36,7 +58,7 @@ export function VideoStage() {
           <motion.div
             className="video-stage__frame"
             style={
-              prefersReduced
+              shouldPause
                 ? undefined
                 : {
                     scale,
@@ -48,14 +70,14 @@ export function VideoStage() {
           >
             {hasVideo ? (
               <video
+                ref={videoRef}
                 className="video-stage__video"
                 src={DEMO_VIDEO_SRC}
-                autoPlay={!prefersReduced}
+                autoPlay={!shouldPause}
                 muted
                 loop
-                controls
                 playsInline
-                preload="metadata"
+                preload="auto"
                 poster="./screenshots/home.png"
               />
             ) : (
