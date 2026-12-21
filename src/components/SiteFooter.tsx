@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Github } from 'lucide-react';
+import { UNIMATE_REPO_URL } from '../data/unimate';
 
 interface SiteFooterProps {
   isSubpage?: boolean;
@@ -60,6 +62,22 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
               Verified campus collaboration OS built in Rust. Human-only workspaces isolated to
               your college domain.
             </p>
+            <div className="footer-brand__actions">
+              <a href={`${prefix}#download`} className="btn btn--ink btn--sm">
+                <span>Download UniMate</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={UNIMATE_REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-brand__repo"
+                aria-label="UniMate on GitHub"
+              >
+                <Github size={17} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
 
           <div>
@@ -73,6 +91,11 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
               <li>
                 <a href={`${prefix}#workflows`} className="footer-col__link">
                   Workspace screens
+                </a>
+              </li>
+              <li>
+                <a href={`${prefix}#values`} className="footer-col__link">
+                  Core values
                 </a>
               </li>
               <li>
@@ -105,7 +128,7 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
           </div>
 
           <div>
-            <h3 className="footer-col__heading">Legal and Privacy</h3>
+            <h3 className="footer-col__heading">Legal &amp; Community</h3>
             <ul className="footer-col__list">
               <li>
                 <a href="./terms.html" className="footer-col__link">
@@ -123,8 +146,13 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
                 </a>
               </li>
               <li>
-                <a href="./terms.html#email-privacy" className="footer-col__link">
-                  Campus Email Privacy
+                <a
+                  href={UNIMATE_REPO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-col__link"
+                >
+                  GitHub Repository
                 </a>
               </li>
             </ul>

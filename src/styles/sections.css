@@ -1828,13 +1828,36 @@
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  max-width: 34ch;
+  gap: 0.95rem;
+  max-width: 36ch;
 }
 
 .footer-brand__desc {
   color: var(--ink-secondary);
-  font-size: 0.93rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.footer-brand__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.footer-brand__repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: color var(--dur-fast) var(--ease-soothe);
+}
+
+.footer-brand__repo:hover {
+  color: var(--terracotta);
 }
 
 .footer-col__heading {
