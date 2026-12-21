@@ -17,7 +17,10 @@ export function App() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <SiteHeader />
+      <SiteHeader
+        motionPaused={motionPaused}
+        onToggleMotion={() => setMotionPaused((prev) => !prev)}
+      />
       <main id="main-content">
         <HeroSection
           motionPaused={motionPaused}
