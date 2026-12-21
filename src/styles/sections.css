@@ -603,6 +603,8 @@
 }
 
 .values-showcase-frame {
+  max-width: 960px;
+  margin-inline: auto;
   border-radius: var(--radius-lg);
   border: var(--border-w) solid var(--ink);
   background-color: var(--sage-soft);
@@ -1127,6 +1129,8 @@
 /* -------------------------------------------------------------------------- */
 
 .arch-blueprint {
+  max-width: 1040px;
+  margin-inline: auto;
   padding: clamp(1.35rem, 2.5vw, 2.25rem);
   margin-bottom: var(--col-gap);
   background-color: var(--ink);

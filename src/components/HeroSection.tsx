@@ -37,9 +37,9 @@ export function HeroSection({ motionPaused }: HeroSectionProps) {
       <div className="container">
         <div className="hero__content">
           <motion.h1 id="hero-heading" className="hero__title" {...reveal(0.02)}>
-            study, unblock,
+            WELCOME to
             <br />
-            and <em className="hero__accent">ship</em> together
+            <em className="hero__accent">Unimate</em>
           </motion.h1>
 
           <motion.p className="hero__subtitle" {...reveal(0.1)}>
