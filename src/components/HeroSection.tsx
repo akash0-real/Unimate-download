@@ -1,75 +1,88 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Pause, Play } from 'lucide-react';
-import { DOWNLOAD_TARGETS, UNIMATE_VERSION, detectUserPlatform } from '../data/unimate';
+import { ArrowRight, Github } from 'lucide-react';
+import {
+  DOWNLOAD_TARGETS,
+  UNIMATE_REPO_URL,
+  UNIMATE_VERSION,
+  detectUserPlatform,
+} from '../data/unimate';
 import { KineticField } from './KineticField';
 
 interface HeroSectionProps {
   motionPaused: boolean;
-  onToggleMotion: () => void;
 }
 
-export function HeroSection({ motionPaused, onToggleMotion }: HeroSectionProps) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function HeroSection({ motionPaused }: HeroSectionProps) {
   const primaryTarget = useMemo(() => {
     const platform = detectUserPlatform();
     return DOWNLOAD_TARGETS.find((t) => t.id === platform) ?? DOWNLOAD_TARGETS[0];
   }, []);
+
+  const reveal = (delay: number) =>
+    motionPaused
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18, filter: 'blur(6px)' },
+          animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+          transition: { duration: 0.55, delay, ease: EASE },
+        };
 
   return (
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <KineticField paused={motionPaused} />
 
       <div className="container">
-        <motion.div
-          className="hero__content"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 id="hero-heading" className="hero__title">
-            Campus collaboration, verified by email.
-          </h1>
+        <div className="hero__content">
+          <motion.h1 id="hero-heading" className="hero__title" {...reveal(0.02)}>
+            welcome to
+            <br />a <em className="hero__accent">calmer</em> campus
+          </motion.h1>
 
-          <p className="hero__subtitle">
-            Native Rust desktop app and web PWA for live Study Tables, 15-minute Unblock Cards, and
-            campus Ship Rooms.
-          </p>
+          <motion.p className="hero__subtitle" {...reveal(0.1)}>
+            <span className="hero__subtitle-line">
+              Verified college workspaces, live Study Tables, and 15-minute Unblock sprints.
+            </span>
+            <span className="hero__subtitle-line">
+              Built in Rust for your campus experience, not your data.
+            </span>
+          </motion.p>
 
-          <div className="hero__actions">
-            <a href="#download" className="btn btn--primary btn--lg">
-              <Download size={18} aria-hidden="true" />
+          <motion.div className="hero__actions" {...reveal(0.18)}>
+            <a href="#download" className="btn btn--ink btn--lg">
               <span>Download for {primaryTarget.name}</span>
+              <ArrowRight size={17} aria-hidden="true" />
             </a>
 
-            <a href="#architecture" className="btn btn--lg">
-              <span>View architecture</span>
+            <a href="#workflows" className="btn btn--primary btn--lg">
+              <span>Explore workspace</span>
             </a>
-          </div>
+          </motion.div>
 
-          <p className="hero__meta">
-            {UNIMATE_VERSION}, Linux, macOS, Windows, and Web PWA
-          </p>
-        </motion.div>
+          <motion.div className="hero__social-row" {...reveal(0.25)}>
+            <span>{UNIMATE_VERSION}</span>
+            <span className="hero__social-sep" aria-hidden="true">
+              ·
+            </span>
+            <span>Linux · macOS · Windows · Web PWA</span>
+            <span className="hero__social-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={UNIMATE_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hero__social-link"
+              aria-label="UniMate on GitHub"
+            >
+              <Github size={16} aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+          </motion.div>
+        </div>
       </div>
-
-      <button
-        type="button"
-        className="motion-toggle"
-        onClick={onToggleMotion}
-        aria-label={motionPaused ? 'Play motion and demo video' : 'Pause motion and demo video'}
-      >
-        {motionPaused ? (
-          <>
-            <Play size={13} aria-hidden="true" />
-            <span>Play motion</span>
-          </>
-        ) : (
-          <>
-            <Pause size={13} aria-hidden="true" />
-            <span>Pause motion</span>
-          </>
-        )}
-      </button>
     </section>
   );
 }

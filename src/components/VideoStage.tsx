@@ -44,21 +44,21 @@ export function VideoStage({ motionPaused }: VideoStageProps) {
     }
   }, [shouldPause]);
 
-  // Complete the expansion as the dark monolith enters the viewport, well before the next section
+  // Calmer Zen-inspired entrance: frame peeks up substantially beneath the hero and settles to 1.0
   const { scrollYProgress } = useScroll({
     target: stageRef,
-    offset: ['start 96%', 'start 22%'],
+    offset: ['start 98%', 'start 30%'],
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 185,
-    damping: 28,
-    mass: 0.2,
+    damping: 30,
+    mass: 0.25,
   });
 
-  // Antigravity-style reveal: dark rounded monolith starts narrower (~0.56) and expands to full width (1.0)
-  const scale = useTransform(smoothProgress, [0, 1], [0.56, 1]);
-  const borderRadius = useTransform(smoothProgress, [0, 1], [36, 22]);
+  const scale = useTransform(smoothProgress, [0, 1], [0.92, 1]);
+  const y = useTransform(smoothProgress, [0, 1], [28, 0]);
+  const borderRadius = useTransform(smoothProgress, [0, 1], [28, 22]);
 
   return (
     <section
@@ -76,10 +76,23 @@ export function VideoStage({ motionPaused }: VideoStageProps) {
                 ? undefined
                 : {
                     scale,
+                    y,
                     borderRadius,
                   }
             }
           >
+            <div className="video-stage__chrome" aria-hidden="true">
+              <div className="video-stage__dots">
+                <span className="video-stage__dot video-stage__dot--terracotta" />
+                <span className="video-stage__dot video-stage__dot--sand" />
+                <span className="video-stage__dot video-stage__dot--sage" />
+              </div>
+              <span className="video-stage__chrome-label">
+                unimate-desktop · live campus walkthrough
+              </span>
+              <span className="video-stage__chrome-spacer" />
+            </div>
+
             {hasVideo ? (
               <div className="video-stage__screen">
                 <video

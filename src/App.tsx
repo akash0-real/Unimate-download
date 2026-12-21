@@ -22,10 +22,7 @@ export function App() {
         onToggleMotion={() => setMotionPaused((prev) => !prev)}
       />
       <main id="main-content">
-        <HeroSection
-          motionPaused={motionPaused}
-          onToggleMotion={() => setMotionPaused((prev) => !prev)}
-        />
+        <HeroSection motionPaused={motionPaused} />
         <VideoStage motionPaused={motionPaused} />
         <StatementBand />
         <WorkflowShowcase />
