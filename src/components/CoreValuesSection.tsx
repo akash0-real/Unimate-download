@@ -1,5 +1,4 @@
-import { ArrowRight, Check, Github, Lock, ShieldCheck } from 'lucide-react';
-import { UNIMATE_REPO_URL } from '../data/unimate';
+import { ArrowRight, Check, Lock, ShieldCheck, Timer } from 'lucide-react';
 
 const STACK_BADGES = [
   'Rust 1.80+',
@@ -16,11 +15,11 @@ export function CoreValuesSection() {
         <div className="container">
           <div className="stack-band__inner">
             <h2 id="stack-heading" className="stack-band__heading">
-              Built on an open, native stack
+              Built on a native Rust stack
             </h2>
             <p className="stack-band__sub">
-              Every binary is compiled from one shared Rust workspace — inspect the source, verify
-              checksums, or self-host for your campus.
+              Native 60+ FPS desktop performance paired with a zero-dependency web PWA and SHA-256
+              verified downloads.
             </p>
             <ul className="stack-band__list" aria-label="Core technologies">
               {STACK_BADGES.map((badge) => (
@@ -46,20 +45,15 @@ export function CoreValuesSection() {
             </p>
 
             <div className="values-row">
-              <a
-                href={UNIMATE_REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--sm values-pill-link"
-              >
-                <Github size={16} aria-hidden="true" />
-                <span>Open-source Rust workspace</span>
+              <a href="./terms.html#no-ai" className="btn btn--sm values-pill-link">
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>Read our Zero-AI Pledge</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
 
               <span className="values-check">
-                <ShieldCheck size={17} aria-hidden="true" className="values-check__icon" />
-                <span>Zero AI training on student data</span>
+                <Timer size={17} aria-hidden="true" className="values-check__icon" />
+                <span>Ephemeral Study Tables &amp; Unblocks</span>
               </span>
 
               <span className="values-check">

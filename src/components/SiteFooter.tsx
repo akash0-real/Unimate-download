@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Github } from 'lucide-react';
-import { UNIMATE_REPO_URL } from '../data/unimate';
+import { CREATOR_GITHUB_URL } from '../data/unimate';
 
 interface SiteFooterProps {
   isSubpage?: boolean;
@@ -68,11 +68,11 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
               <a
-                href={UNIMATE_REPO_URL}
+                href={CREATOR_GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="footer-brand__repo"
-                aria-label="UniMate on GitHub"
+                aria-label="Creator on GitHub"
               >
                 <Github size={17} aria-hidden="true" />
                 <span>GitHub</span>
@@ -147,12 +147,12 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
               </li>
               <li>
                 <a
-                  href={UNIMATE_REPO_URL}
+                  href={CREATOR_GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="footer-col__link"
                 >
-                  GitHub Repository
+                  Creator on GitHub
                 </a>
               </li>
             </ul>

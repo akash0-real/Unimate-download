@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Github } from 'lucide-react';
 import {
+  CREATOR_GITHUB_URL,
   DOWNLOAD_TARGETS,
-  UNIMATE_REPO_URL,
   UNIMATE_VERSION,
   detectUserPlatform,
 } from '../data/unimate';
@@ -71,11 +71,11 @@ export function HeroSection({ motionPaused }: HeroSectionProps) {
               ·
             </span>
             <a
-              href={UNIMATE_REPO_URL}
+              href={CREATOR_GITHUB_URL}
               target="_blank"
               rel="noreferrer"
               className="hero__social-link"
-              aria-label="UniMate on GitHub"
+              aria-label="Akash on GitHub"
             >
               <Github size={16} aria-hidden="true" />
               <span>GitHub</span>

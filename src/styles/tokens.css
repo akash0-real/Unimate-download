@@ -46,8 +46,8 @@
   --shadow-xl: 0 8px 0 var(--ink);
 
   /* Layout */
-  --container-max: 1320px;
-  --stage-max: 1380px;
+  --container-max: 100%;
+  --stage-max: 100%;
   --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
   --col-gap: clamp(1.5rem, 2.5vw, 2.25rem);
 

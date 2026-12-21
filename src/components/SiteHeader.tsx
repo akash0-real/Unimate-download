@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ExternalLink, Menu, Pause, Play, X } from 'lucide-react';
-import { UNIMATE_REPO_URL } from '../data/unimate';
+import { CREATOR_GITHUB_URL } from '../data/unimate';
 
 interface SiteHeaderProps {
   isSubpage?: boolean;
@@ -187,18 +187,18 @@ export function SiteHeader({
                 </a>
 
                 <a
-                  href={UNIMATE_REPO_URL}
+                  href={CREATOR_GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="nav-dropdown__item"
                   onClick={closeAll}
                 >
                   <span className="nav-dropdown__item-title">
-                    GitHub Repository
+                    GitHub Profile
                     <ExternalLink size={13} aria-hidden="true" />
                   </span>
                   <span className="nav-dropdown__desc">
-                    Inspect the Rust workspace and release binaries.
+                    Follow updates and releases from the creator.
                   </span>
                 </a>
               </div>
@@ -283,13 +283,13 @@ export function SiteHeader({
                 Zero-AI Pledge
               </a>
               <a
-                href={UNIMATE_REPO_URL}
+                href={CREATOR_GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="mobile-nav__link"
                 onClick={closeAll}
               >
-                GitHub Repository
+                GitHub Profile
               </a>
             </div>
 

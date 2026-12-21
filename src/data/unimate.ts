@@ -1,3 +1,4 @@
+export const CREATOR_GITHUB_URL = 'https://github.com/akash0-real';
 export const UNIMATE_REPO_URL = 'https://github.com/akash0-real/UniMate-web';
 export const UNIMATE_RELEASES_URL = `${UNIMATE_REPO_URL}/releases/latest`;
 export const UNIMATE_VERSION = 'v0.1.0';
