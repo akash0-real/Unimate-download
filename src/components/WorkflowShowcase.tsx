@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { WORKFLOW_SHOTS } from '../data/unimate';
 
+const STACK_DEPTH = 4;
+
 export function WorkflowShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   const activeShot = WORKFLOW_SHOTS[activeIndex];
+  const total = WORKFLOW_SHOTS.length;
 
   // Preload all 8 screenshots on mount so tab switching is immediate
   useEffect(() => {
@@ -31,11 +34,11 @@ export function WorkflowShowcase() {
   }, [lightboxOpen]);
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? WORKFLOW_SHOTS.length - 1 : prev - 1));
+    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === WORKFLOW_SHOTS.length - 1 ? 0 : prev + 1));
+    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   };
 
   return (
@@ -45,14 +48,39 @@ export function WorkflowShowcase() {
       aria-labelledby="workflows-heading"
     >
       <div className="container container--wide">
-        <div className="section__header">
+        <div className="section__header section__header--left">
           <h2 id="workflows-heading" className="section__title">
-            Inside the workspace.
+            Inside the <em className="accent-italic">workspace</em>.
           </h2>
           <p className="section__subtitle">
             Native desktop and mobile PWA clients share the same layout, palette, and real-time SSE
-            contract.
+            contract. Click any view to flip through the deck.
           </p>
+        </div>
+
+        {/* Mobile/Tablet horizontal pill tabs */}
+        <div className="workspace-mobile-tabs" role="tablist" aria-label="Workspace screens">
+          {WORKFLOW_SHOTS.map((shot, idx) => {
+            const selected = idx === activeIndex;
+            return (
+              <button
+                key={shot.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`panel-${shot.id}`}
+                className={`workspace-mobile-tab${selected ? ' workspace-mobile-tab--active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                {shot.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="workspace-mobile-summary" aria-live="polite">
+          <p className="workspace-mobile-summary__title serif">{activeShot.title}</p>
+          <p className="workspace-mobile-summary__text">{activeShot.summary}</p>
         </div>
 
         <div className="workspace-split">
@@ -98,50 +126,83 @@ export function WorkflowShowcase() {
             id={`panel-${activeShot.id}`}
             aria-labelledby={`tab-${activeShot.id}`}
           >
-            <div className="workspace-frame">
-              <button
-                type="button"
-                className="workspace-frame__btn"
-                onClick={() => setLightboxOpen(true)}
-                aria-label={`Inspect ${activeShot.label} screenshot full size`}
-              >
-                <img
-                  key={activeShot.id}
-                  src={activeShot.image}
-                  alt={activeShot.alt}
-                  className="workspace-frame__img"
-                  decoding="async"
-                />
-                <span className="tour-preview__zoom">
-                  <Maximize2 size={13} aria-hidden="true" />
-                  <span>Full view</span>
+            <div className="workspace-stack" aria-label="Stacked screen preview">
+              {WORKFLOW_SHOTS.map((shot, idx) => {
+                const offset = (idx - activeIndex + total) % total;
+                const isFront = offset === 0;
+                const isVisible = offset < STACK_DEPTH;
+                const depthClass = isVisible
+                  ? `workspace-stack__card--depth-${offset}`
+                  : 'workspace-stack__card--hidden';
+
+                return (
+                  <div
+                    key={shot.id}
+                    className={`workspace-stack__card ${depthClass}`}
+                    aria-hidden={!isFront}
+                  >
+                    {isFront ? (
+                      <button
+                        type="button"
+                        className="workspace-frame__btn"
+                        onClick={() => setLightboxOpen(true)}
+                        aria-label={`Inspect ${shot.label} screenshot full size`}
+                      >
+                        <img
+                          src={shot.image}
+                          alt={shot.alt}
+                          className="workspace-frame__img"
+                          decoding="async"
+                        />
+                        <span className="tour-preview__zoom">
+                          <Maximize2 size={13} aria-hidden="true" />
+                          <span>Full view</span>
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="workspace-frame__btn workspace-frame__btn--peek"
+                        onClick={() => setActiveIndex(idx)}
+                        tabIndex={-1}
+                        aria-label={`Bring ${shot.label} to front`}
+                      >
+                        <img
+                          src={shot.image}
+                          alt=""
+                          className="workspace-frame__img"
+                          decoding="async"
+                        />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="workspace-frame__bar workspace-frame__bar--deck">
+              <p className="workspace-frame__caption">{activeShot.detail}</p>
+
+              <div className="tour-info__arrows">
+                <span className="tour-info__counter">
+                  {activeIndex + 1} / {total}
                 </span>
-              </button>
-
-              <div className="workspace-frame__bar">
-                <p className="workspace-frame__caption">{activeShot.detail}</p>
-
-                <div className="tour-info__arrows">
-                  <span className="tour-info__counter">
-                    {activeIndex + 1} / {WORKFLOW_SHOTS.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn--sm"
-                    onClick={handlePrev}
-                    aria-label="Previous screenshot"
-                  >
-                    <ChevronLeft size={16} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--sm"
-                    onClick={handleNext}
-                    aria-label="Next screenshot"
-                  >
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="btn btn--sm"
+                  onClick={handlePrev}
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--sm"
+                  onClick={handleNext}
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
