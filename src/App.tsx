@@ -3,8 +3,8 @@ import { MotionConfig } from 'framer-motion';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroSection } from './components/HeroSection';
 import { VideoStage } from './components/VideoStage';
-import { StatementBand } from './components/StatementBand';
 import { WorkflowShowcase } from './components/WorkflowShowcase';
+import { CoreValuesSection } from './components/CoreValuesSection';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { DownloadSection } from './components/DownloadSection';
 import { SiteFooter } from './components/SiteFooter';
@@ -17,15 +17,15 @@ export function App() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <SiteHeader />
+      <SiteHeader
+        motionPaused={motionPaused}
+        onToggleMotion={() => setMotionPaused((prev) => !prev)}
+      />
       <main id="main-content">
-        <HeroSection
-          motionPaused={motionPaused}
-          onToggleMotion={() => setMotionPaused((prev) => !prev)}
-        />
+        <HeroSection motionPaused={motionPaused} />
         <VideoStage motionPaused={motionPaused} />
-        <StatementBand />
         <WorkflowShowcase />
+        <CoreValuesSection />
         <ArchitectureSection />
         <DownloadSection />
       </main>
