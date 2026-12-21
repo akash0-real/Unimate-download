@@ -37,16 +37,19 @@ export function HeroSection({ motionPaused }: HeroSectionProps) {
       <div className="container">
         <div className="hero__content">
           <motion.h1 id="hero-heading" className="hero__title" {...reveal(0.02)}>
-            welcome to
-            <br />a <em className="hero__accent">calmer</em> campus
+            study, unblock,
+            <br />
+            and <em className="hero__accent">ship</em> together
           </motion.h1>
 
           <motion.p className="hero__subtitle" {...reveal(0.1)}>
             <span className="hero__subtitle-line">
-              Verified college workspaces, live Study Tables, and 15-minute Unblock sprints.
+              A verified college workspace for live Study Tables, 15-minute debugging sprints, and
+              hackathon teams.
             </span>
             <span className="hero__subtitle-line">
-              Built in Rust for your campus experience, not your data.
+              Native Rust speed on desktop and web — isolated to your campus, never trained on by
+              AI.
             </span>
           </motion.p>
 
