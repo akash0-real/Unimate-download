@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { WORKFLOW_SHOTS } from '../data/unimate';
-
-const STACK_DEPTH = 4;
 
 export function WorkflowShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -53,8 +51,8 @@ export function WorkflowShowcase() {
             Inside the <em className="accent-italic">workspace</em>.
           </h2>
           <p className="section__subtitle">
-            Native desktop and mobile PWA clients share the same layout, palette, and real-time SSE
-            contract. Click any view to flip through the deck.
+            Native Rune desktop and WebAssembly web clients share the same layout, palette, and
+            real-time SSE contract. Click any view to flip through the deck.
           </p>
         </div>
 
@@ -128,18 +126,45 @@ export function WorkflowShowcase() {
           >
             <div className="workspace-stack" aria-label="Stacked screen preview">
               {WORKFLOW_SHOTS.map((shot, idx) => {
-                const offset = (idx - activeIndex + total) % total;
-                const isFront = offset === 0;
-                const isVisible = offset < STACK_DEPTH;
-                const depthClass = isVisible
-                  ? `workspace-stack__card--depth-${offset}`
-                  : 'workspace-stack__card--hidden';
+                const diff = idx - activeIndex;
+                const absDiff = Math.abs(diff);
+                const isFront = diff === 0;
+                const isVisible = absDiff <= 3;
+
+                let cardStyle: CSSProperties;
+                if (isFront) {
+                  cardStyle = {
+                    transform: 'translate3d(-50%, 0, 0) scale(1)',
+                    opacity: 1,
+                    zIndex: 10,
+                  };
+                } else if (isVisible) {
+                  const translateY = diff * 20;
+                  const translateZ = -100 - absDiff * 50;
+                  const rotateX = diff * 3;
+                  const opacity = absDiff === 1 ? 0.8 : absDiff === 2 ? 0.45 : 0.2;
+                  cardStyle = {
+                    transform: `translate3d(-50%, ${translateY}px, ${translateZ}px) rotate3d(1, 0, 0, ${rotateX}deg) scale(0.95)`,
+                    opacity,
+                    zIndex: 10 - absDiff,
+                  };
+                } else {
+                  const clamped = Math.sign(diff) * 4;
+                  cardStyle = {
+                    transform: `translate3d(-50%, ${clamped * 20}px, -300px) rotate3d(1, 0, 0, ${clamped * 3}deg) scale(0.95)`,
+                    opacity: 0,
+                    zIndex: 1,
+                    pointerEvents: 'none',
+                  };
+                }
 
                 return (
                   <div
                     key={shot.id}
-                    className={`workspace-stack__card ${depthClass}`}
+                    className="workspace-stack__card"
+                    data-active={isFront ? 'true' : undefined}
                     aria-hidden={!isFront}
+                    style={cardStyle}
                   >
                     {isFront ? (
                       <button
