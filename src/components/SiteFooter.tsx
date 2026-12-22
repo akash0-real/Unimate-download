@@ -136,6 +136,11 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
                 </a>
               </li>
               <li>
+                <a href="./terms.html#license" className="footer-col__link">
+                  Proprietary License
+                </a>
+              </li>
+              <li>
                 <a href="./terms.html#what-we-collect" className="footer-col__link">
                   What We Collect
                 </a>
@@ -182,7 +187,7 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026-27 UniMate. All rights reserved.</span>
+          <span>© 2026 Akash Bisht · UniMate. All rights reserved. Proprietary software.</span>
           <span>Human-only campus workspaces. Never used for AI training.</span>
         </div>
       </div>

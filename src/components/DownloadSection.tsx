@@ -41,10 +41,11 @@ export function DownloadSection() {
             Download UniMate.
           </h2>
           <p className="section__subtitle">
-            Each {UNIMATE_VERSION} package includes the native desktop app and companion web client.
-            By downloading or signing in, you agree to the{' '}
+            Each {UNIMATE_VERSION} package includes the native Rune desktop app, backend server, and
+            Rune WebAssembly web app. UniMate is proprietary software (All Rights Reserved). By
+            downloading or signing in, you agree to the{' '}
             <a href="./terms.html" className="inline-link">
-              Terms and Conditions
+              Terms, Conditions, and Proprietary License
             </a>
             .
           </p>

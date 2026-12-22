@@ -125,9 +125,9 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
   {
     id: 'desktop',
     tag: 'Native Desktop',
-    title: 'Rust and egui at 60+ FPS.',
+    title: 'Rust and Rune at 60+ FPS.',
     description:
-      'Compiled with egui and eframe over a background Tokio TaskSpawner so network calls, avatar caching, and SSE streams never block the UI thread.',
+      'Compiled with Rune over a background Tokio async runtime so network calls, avatar caching, and SSE streams never block the UI thread.',
     points: [
       'Linux x86_64, macOS Apple Silicon, and Windows x86_64 binaries',
       'Native OS desktop notifications and local avatar cache',
@@ -137,14 +137,14 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
   },
   {
     id: 'pwa',
-    tag: 'Web & Mobile PWA',
-    title: 'Zero-dependency companion at /web/.',
+    tag: 'WebAssembly App',
+    title: 'Rune WebAssembly bundle at /web/.',
     description:
-      'Vanilla ES modules served directly by the backend with full feature parity, matching tokens, and installable mobile PWA support.',
+      'The same Rust + Rune frontend compiled to wasm32 with pre-compressed brotli/gzip serving, lazy-loaded illustrations, and installable PWA support.',
     points: [
-      'No frontend build step or runtime framework overhead',
+      'Pre-compressed brotli & gzip WASM bundle served directly by Axum',
       'Installable on iOS, Android, and desktop browsers',
-      'Same HTTP and SSE event contract as the native client',
+      'Same HTTP, SSE, and UI codebase as the native desktop client',
     ],
     tint: 'sage',
   },
@@ -186,7 +186,7 @@ export const DOWNLOAD_TARGETS: DownloadTarget[] = [
     checksum: 'unimate-linux-x86_64.tar.gz.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-linux-x86_64.tar.gz`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-linux-x86_64.tar.gz.sha256`,
-    includes: 'Bundles unimate-desktop, unimate-server, and /web/ PWA.',
+    includes: 'Bundles unimate-desktop, unimate-server, and /web/ WebAssembly app.',
     runHint: 'tar -xzf unimate-linux-x86_64.tar.gz && ./unimate-linux-x86_64/unimate-desktop',
   },
   {
@@ -197,7 +197,7 @@ export const DOWNLOAD_TARGETS: DownloadTarget[] = [
     checksum: 'unimate-macos-aarch64.tar.gz.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-macos-aarch64.tar.gz`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-macos-aarch64.tar.gz.sha256`,
-    includes: 'Bundles unimate-desktop, unimate-server, and /web/ PWA.',
+    includes: 'Bundles unimate-desktop, unimate-server, and /web/ WebAssembly app.',
     runHint: 'tar -xzf unimate-macos-aarch64.tar.gz && ./unimate-macos-aarch64/unimate-desktop',
   },
   {
@@ -208,7 +208,7 @@ export const DOWNLOAD_TARGETS: DownloadTarget[] = [
     checksum: 'unimate-windows-x86_64.zip.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-windows-x86_64.zip`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-windows-x86_64.zip.sha256`,
-    includes: 'Bundles unimate-desktop.exe, unimate-server.exe, and /web/ PWA.',
+    includes: 'Bundles unimate-desktop.exe, unimate-server.exe, and /web/ WebAssembly app.',
     runHint: 'Expand-Archive unimate-windows-x86_64.zip; .\\unimate-windows-x86_64\\unimate-desktop.exe',
   },
 ];

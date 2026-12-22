@@ -37,12 +37,12 @@ const NODES: BlueprintNode[] = [
     w: 208,
     h: 94,
     title: 'Native Desktop',
-    sub: 'egui 0.31 · eframe · Tokio',
+    sub: 'Rune · Tokio',
     badge: '60+ FPS',
     accent: 'cream',
     cratePath: 'apps/desktop',
     inspector:
-      'Immediate-mode Rust GUI backed by a multi-threaded Tokio TaskSpawner; mpsc::Sender<AppEvent> + ctx.request_repaint() keeps frames non-blocking.',
+      'Rune native GUI backed by a multi-threaded Tokio async runtime; mpsc channels and frame wakers keep network calls, avatar decoding, and SSE streams non-blocking.',
   },
   {
     id: 'web',
@@ -50,13 +50,13 @@ const NODES: BlueprintNode[] = [
     y: 258,
     w: 208,
     h: 94,
-    title: 'Web & Mobile PWA',
-    sub: 'Vanilla ES · SW v20',
-    badge: '0 DEPS',
+    title: 'Rune Web App',
+    sub: 'wasm32 · brotli/gzip',
+    badge: 'WASM',
     accent: 'sage',
     cratePath: 'apps/web',
     inspector:
-      'Zero-dependency Progressive Web App served directly at /web/ with full desktop parity, installable mobile shell, and live SSE event stream.',
+      'Same Rust + Rune frontend compiled to WebAssembly and served at /web/ with pre-compressed brotli/gzip assets, lazy-loaded illustrations, and live SSE event stream.',
   },
   {
     id: 'core',
@@ -264,7 +264,7 @@ const WIRES: BlueprintWire[] = [
     flows: ['all', 'sse'],
     color: 'sage',
     dur: '3.4s',
-    label: { x: 355, y: 414, text: 'Live SSE fan-out -> /web/ PWA' },
+    label: { x: 355, y: 414, text: 'Live SSE fan-out -> /web/ WASM' },
   },
 ];
 
@@ -340,10 +340,10 @@ const INVARIANTS = [
 
 const TELEMETRY_SPECS = [
   { value: '3 Crates', label: 'Rust Cargo workspace' },
-  { value: '0 Deps', label: 'Web/Mobile PWA bundle' },
+  { value: 'WASM + Br', label: 'Pre-compressed Rune web' },
   { value: '4-Conn WAL', label: 'Offloaded SQLite pool' },
   { value: '44 Tests', label: 'Adversarial security suite' },
-  { value: '60+ FPS', label: 'Non-blocking egui bridge' },
+  { value: '60+ FPS', label: 'Non-blocking Rune UI' },
 ];
 
 function nodeFill(accent: BlueprintNode['accent']): string {
@@ -390,8 +390,8 @@ export function ArchitectureSection() {
             System architecture.
           </h2>
           <p className="section__subtitle">
-            Three Rust crates and a zero-dependency PWA built around strict campus isolation,
-            non-blocking I/O, and live SSE fan-out.
+            Three Rust crates compiling to native desktop, Rune WebAssembly, and Axum server
+            around strict campus isolation, non-blocking I/O, and live SSE fan-out.
           </p>
         </div>
 
@@ -635,7 +635,7 @@ export function ArchitectureSection() {
           {view === 'sequence' && (
             <div className="arch-sequence-wrap">
               <p className="arch-blueprint__caption">
-                End-to-end non-blocking execution path: egui never waits on network I/O, and the
+                End-to-end non-blocking execution path: Rune never waits on network I/O, and the
                 Axum async runtime never blocks on SQLite disk I/O.
               </p>
 
@@ -644,7 +644,7 @@ export function ArchitectureSection() {
                   className="arch-blueprint-svg"
                   viewBox="0 0 1120 430"
                   role="img"
-                  aria-label="Sequence diagram showing non-blocking egui UI thread, Tokio TaskSpawner, Axum AuthUser extractor, SQLite WAL pool via spawn_blocking, and SSE EventHub push"
+                  aria-label="Sequence diagram showing non-blocking Rune UI thread, Tokio TaskSpawner, Axum AuthUser extractor, SQLite WAL pool via spawn_blocking, and SSE EventHub push"
                 >
                   <defs>
                     <marker
@@ -683,7 +683,7 @@ export function ArchitectureSection() {
                   </defs>
 
                   {[
-                    { x: 110, title: 'egui UI Thread', sub: '60+ FPS render loop', stroke: '#f7f3ee', fill: '#1f1e1c' },
+                    { x: 110, title: 'Rune UI Thread', sub: '60+ FPS render loop', stroke: '#f7f3ee', fill: '#1f1e1c' },
                     { x: 335, title: 'TaskSpawner', sub: 'Tokio + UniMateClient', stroke: '#f4ebd9', fill: '#29241d' },
                     { x: 560, title: 'Axum 0.8 + AuthUser', sub: 'JWT + token_version', stroke: '#9ab8bc', fill: '#1c2b2d' },
                     { x: 785, title: 'SQLite WAL Pool', sub: '4-conn spawn_blocking', stroke: '#f7f3ee', fill: '#1f1e1c' },

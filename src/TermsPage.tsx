@@ -26,7 +26,7 @@ const LEGAL_SECTIONS = [
     id: 'eligibility',
     title: '1. Acceptance of Terms and Campus Eligibility',
     paragraphs: [
-      'By registering an account, verifying your college email, downloading the UniMate native desktop application, or accessing the UniMate web PWA, you agree to these Terms, Conditions, and Data Policy.',
+      'By registering an account, verifying your college email, downloading the UniMate native desktop application, or accessing the UniMate Rune WebAssembly web app, you agree to these Terms, Conditions, Proprietary License, and Data Policy.',
       'UniMate is a human-only campus collaboration platform restricted to students holding a valid institutional email address ending in .edu, .edu.in, or .ac.in. The domain portion of your verified email establishes your campus_domain and determines the sole campus workspace you can access. Automated accounts, bots, and non-student accounts are not permitted.',
     ],
   },
@@ -83,11 +83,20 @@ const LEGAL_SECTIONS = [
     ],
   },
   {
+    id: 'license',
+    title: '8. Proprietary Software License and Intellectual Property',
+    paragraphs: [
+      'Copyright (c) 2026 Akash Bisht. All rights reserved. UniMate—including its Rust source code, native desktop binaries, Rune WebAssembly web bundle, backend server, design system, illustrations, trademarks, and documentation—is proprietary, closed-source software. No open-source license is granted.',
+      'Subject to your compliance with these Terms, we grant you a limited, revocable, non-exclusive, non-transferable, personal right to download and use the official UniMate desktop and web applications solely for eligible campus collaboration.',
+      'Without prior express written permission from the Copyright Holder, you may not copy, modify, adapt, translate, decompile, reverse engineer, create derivative works from, redistribute, sublicense, rent, lease, sell, or commercially exploit any part of UniMate or its assets.',
+    ],
+  },
+  {
     id: 'disclaimers',
-    title: '8. Service Availability, Liability, and Policy Updates',
+    title: '9. Service Availability, Liability, and Policy Updates',
     paragraphs: [
       'UniMate is provided on an "as is" and "as available" basis without warranties of uninterrupted availability. While we implement strong technical safeguards (Argon2id hashing, TLS, CSP/HSTS headers, rate limiting, and scheduled database snapshots), no online service can guarantee absolute security.',
-      'We may update these Terms, Conditions, and Data Policy as UniMate evolves. Material changes affecting how your college email or campus data is handled will be posted on this page with an updated effective date. Continued use of UniMate after an update constitutes acceptance of the revised terms.',
+      'We may update these Terms, Conditions, Proprietary License, and Data Policy as UniMate evolves. Material changes affecting how your college email or campus data is handled will be posted on this page with an updated effective date. Continued use of UniMate after an update constitutes acceptance of the revised terms.',
     ],
   },
 ];
@@ -107,14 +116,15 @@ export function TermsPage() {
               <span>Back to UniMate</span>
             </a>
 
-            <h1 className="legal-hero__title">Terms, Conditions, and Data Policy.</h1>
+            <h1 className="legal-hero__title">Terms, License, and Data Policy.</h1>
             <p className="legal-hero__subtitle">
-              A complete, plain-language legal disclosure of what you share when you sign in with
-              your college email, what UniMate collects to run your campus workspace, and what we
-              never collect or send to AI systems.
+              A complete, plain-language legal disclosure of our proprietary software license, what
+              you share when you sign in with your college email, what UniMate collects to run your
+              campus workspace, and what we never collect or send to AI systems.
             </p>
             <p className="legal-hero__meta">
-              Effective December 15, 2026 · Applies to the UniMate native desktop app and web PWA
+              Effective December 22, 2026 · Proprietary Software (All Rights Reserved) · Applies to
+              the UniMate native desktop app and Rune WebAssembly web app
             </p>
           </div>
 

@@ -1,11 +1,11 @@
 import { ArrowRight, Check, Lock, ShieldCheck, Timer } from 'lucide-react';
 
 const STACK_BADGES = [
-  'Rust 1.80+',
-  'egui 0.31',
+  'Rust 1.85+',
+  'Rune UI',
   'Axum 0.8',
   'SQLite WAL / Postgres',
-  'Zero-Dep /web/ PWA',
+  'Rune WebAssembly (/web/)',
 ];
 
 export function CoreValuesSection() {
@@ -18,7 +18,7 @@ export function CoreValuesSection() {
               Built on a native Rust stack
             </h2>
             <p className="stack-band__sub">
-              Native 60+ FPS desktop performance paired with a zero-dependency web PWA and SHA-256
+              Native 60+ FPS desktop performance paired with a Rune WebAssembly web app and SHA-256
               verified downloads.
             </p>
             <ul className="stack-band__list" aria-label="Core technologies">
