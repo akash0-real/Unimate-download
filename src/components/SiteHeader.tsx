@@ -132,7 +132,7 @@ export function SiteHeader({
                   >
                     <span className="nav-dropdown__item-title">Product Demo</span>
                     <span className="nav-dropdown__desc">
-                      Watch the native Rust desktop and PWA walkthrough.
+                      Watch the native Rust desktop and WebAssembly walkthrough.
                     </span>
                   </a>
 
@@ -143,7 +143,7 @@ export function SiteHeader({
                   >
                     <span className="nav-dropdown__item-title">Architecture</span>
                     <span className="nav-dropdown__desc">
-                      Inspect the Axum 0.8, egui, and SSE blueprint.
+                      Inspect the Axum 0.8, Rune (Native + WASM), and SSE blueprint.
                     </span>
                   </a>
                 </div>
@@ -176,6 +176,13 @@ export function SiteHeader({
                   <span className="nav-dropdown__item-title">Terms &amp; Privacy</span>
                   <span className="nav-dropdown__desc">
                     Campus eligibility and data collection matrix.
+                  </span>
+                </a>
+
+                <a href="./terms.html#license" className="nav-dropdown__item" onClick={closeAll}>
+                  <span className="nav-dropdown__item-title">Proprietary License</span>
+                  <span className="nav-dropdown__desc">
+                    All Rights Reserved — closed-source software terms.
                   </span>
                 </a>
 
@@ -278,6 +285,9 @@ export function SiteHeader({
               <p className="mobile-nav__heading">Resources</p>
               <a href="./terms.html" className="mobile-nav__link" onClick={closeAll}>
                 Terms &amp; Privacy
+              </a>
+              <a href="./terms.html#license" className="mobile-nav__link" onClick={closeAll}>
+                Proprietary License
               </a>
               <a href="./terms.html#no-ai" className="mobile-nav__link" onClick={closeAll}>
                 Zero-AI Pledge

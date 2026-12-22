@@ -29,3 +29,7 @@ npm run typecheck
 npm run lint
 npm run build
 ```
+
+## License
+
+Proprietary — All Rights Reserved. See [LICENSE](./LICENSE). No open-source license is granted.
