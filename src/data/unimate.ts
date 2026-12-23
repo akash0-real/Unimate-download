@@ -1,7 +1,8 @@
 export const CREATOR_GITHUB_URL = 'https://github.com/akash0-real';
-export const UNIMATE_REPO_URL = 'https://github.com/akash0-real/UniMate-web';
+export const UNIMATE_REPO_URL = 'https://github.com/akash0-real/homebrew-unimate';
 export const UNIMATE_RELEASES_URL = `${UNIMATE_REPO_URL}/releases/latest`;
-export const UNIMATE_VERSION = 'v0.1.0';
+export const UNIMATE_RAW_URL = 'https://raw.githubusercontent.com/akash0-real/homebrew-unimate/main';
+export const UNIMATE_VERSION = 'v0.1.2';
 
 /**
  * Set this to './media/unimate-demo.mp4' (or any hosted video URL)
@@ -181,35 +182,35 @@ export const DOWNLOAD_TARGETS: DownloadTarget[] = [
   {
     id: 'linux',
     name: 'Linux',
-    arch: 'x86_64 (tar.gz)',
+    arch: 'x86_64 (curl | bash or tar.gz)',
     archive: 'unimate-linux-x86_64.tar.gz',
     checksum: 'unimate-linux-x86_64.tar.gz.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-linux-x86_64.tar.gz`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-linux-x86_64.tar.gz.sha256`,
-    includes: 'Bundles unimate-desktop, unimate-server, and /web/ WebAssembly app.',
-    runHint: 'tar -xzf unimate-linux-x86_64.tar.gz && ./unimate-linux-x86_64/unimate-desktop',
+    includes: 'Installs unimate-desktop, unimate-server, and /web/ WebAssembly app with SHA-256 verification.',
+    runHint: `curl -fsSL ${UNIMATE_RAW_URL}/install.sh | bash`,
   },
   {
     id: 'macos',
     name: 'macOS',
-    arch: 'Apple Silicon aarch64 (tar.gz)',
+    arch: 'Apple Silicon aarch64 (Homebrew or tar.gz)',
     archive: 'unimate-macos-aarch64.tar.gz',
     checksum: 'unimate-macos-aarch64.tar.gz.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-macos-aarch64.tar.gz`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-macos-aarch64.tar.gz.sha256`,
-    includes: 'Bundles unimate-desktop, unimate-server, and /web/ WebAssembly app.',
-    runHint: 'tar -xzf unimate-macos-aarch64.tar.gz && ./unimate-macos-aarch64/unimate-desktop',
+    includes: 'Install via Homebrew to avoid Gatekeeper warnings. Bundles desktop, server, and /web/ app.',
+    runHint: 'brew tap akash0-real/unimate && brew install unimate',
   },
   {
     id: 'windows',
     name: 'Windows',
-    arch: 'x86_64 (zip)',
+    arch: 'x86_64 (PowerShell irm | iex or zip)',
     archive: 'unimate-windows-x86_64.zip',
     checksum: 'unimate-windows-x86_64.zip.sha256',
     downloadUrl: `${UNIMATE_RELEASES_URL}/download/unimate-windows-x86_64.zip`,
     checksumUrl: `${UNIMATE_RELEASES_URL}/download/unimate-windows-x86_64.zip.sha256`,
-    includes: 'Bundles unimate-desktop.exe, unimate-server.exe, and /web/ WebAssembly app.',
-    runHint: 'Expand-Archive unimate-windows-x86_64.zip; .\\unimate-windows-x86_64\\unimate-desktop.exe',
+    includes: 'PowerShell installer verifies SHA-256, adds to PATH, and creates a Start Menu shortcut.',
+    runHint: `irm ${UNIMATE_RAW_URL}/install.ps1 | iex`,
   },
 ];
 
