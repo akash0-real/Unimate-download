@@ -48,7 +48,7 @@ export function WorkflowShowcase() {
       <div className="container container--wide">
         <div className="section__header section__header--left">
           <h2 id="workflows-heading" className="section__title">
-            Inside the <em className="accent-italic">workspace</em>.
+            Inside the <span className="accent-highlight">workspace</span>.
           </h2>
           <p className="section__subtitle">
             Native Rune desktop and WebAssembly web clients share the same layout, palette, and

@@ -39,28 +39,28 @@ export function HeroSection({ motionPaused }: HeroSectionProps) {
           <motion.h1 id="hero-heading" className="hero__title" {...reveal(0.02)}>
             WELCOME to
             <br />
-            <em className="hero__accent">Unimate</em>
+            <span className="hero__accent">Unimate</span>
           </motion.h1>
 
           <motion.p className="hero__subtitle" {...reveal(0.1)}>
             <span className="hero__subtitle-line">
-              A verified college workspace for live Study Tables, 15-minute debugging sprints, and
-              hackathon teams.
+              Join live Study Tables, clear blockers in 15-minute sprints, and form hackathon teams
+              today.
             </span>
             <span className="hero__subtitle-line">
-              Native Rust speed on desktop and web — isolated to your campus, never trained on by
-              AI.
+              Built in Rust for native desktop and web — isolated to your college, never trained on
+              by AI.
             </span>
           </motion.p>
 
           <motion.div className="hero__actions" {...reveal(0.18)}>
             <a href="#download" className="btn btn--ink btn--lg">
-              <span>Download for {primaryTarget.name}</span>
+              <span>Download now for {primaryTarget.name}</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
 
             <a href="#workflows" className="btn btn--primary btn--lg">
-              <span>Explore workspace</span>
+              <span>Tour the workspace</span>
             </a>
           </motion.div>
 

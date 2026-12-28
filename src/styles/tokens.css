@@ -2,17 +2,17 @@
 /* critique: replaced pure white, glass blur, bounce easing, and redundant pills with warm paper surfaces, exponential ease-out, and unified column gaps */
 
 :root {
-  /* Core Palette (warm paper-tinted surface instead of pure #fff) */
+  /* Core Neutral Scale (unified warm stone hue ~35deg across all shades) */
   --cream-bg: #f7f3ee;
   --cream-muted: #c9c2b8;
-  --auth-bg: #faf8f5;
+  --auth-bg: #faf7f3;
   --surface: #fdfbf8;
-  --ink: #141413;
-  --ink-elevated: #1f1e1c;
-  --ink-border: #33312d;
-  --ink-secondary: #4a4640;
-  --ink-muted: #6f6a62;
-  --ink-subtle: #999288;
+  --ink: #161412;
+  --ink-elevated: #211e1b;
+  --ink-border: #36322c;
+  --ink-secondary: #4a453e;
+  --ink-muted: #6e675e;
+  --ink-subtle: #968f84;
 
   /* Brand & Accent Surfaces */
   --sage-pill: #9ab8bc;
@@ -23,14 +23,15 @@
   --terracotta: #d97757;
   --terracotta-soft: #f6e7df;
   --danger: #b54d2b;
-  --pill-bg: #f1eee8;
-  --divider: #e5e0d7;
-  --backdrop-scrim: rgba(20, 20, 19, 0.78);
+  --pill-bg: #f1ece5;
+  --divider: #e4ded5;
+  --backdrop-scrim: rgba(22, 20, 18, 0.78);
 
   /* Typography */
-  --font-serif: "Newsreader", Georgia, "DejaVu Serif", "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
   /* Geometry & Borders */
   --border-w: 2px;
@@ -39,11 +40,11 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
-  /* Hard Zero-Blur Ink Shadows */
+  /* Crisp Thin Hard Ink Shadows */
   --shadow-sm: 0 2px 0 var(--ink);
   --shadow-md: 0 3px 0 var(--ink);
-  --shadow-lg: 0 5px 0 var(--ink);
-  --shadow-xl: 0 8px 0 var(--ink);
+  --shadow-lg: 0 4px 0 var(--ink);
+  --shadow-xl: 0 5px 0 var(--ink);
 
   /* Layout */
   --container-max: 100%;
