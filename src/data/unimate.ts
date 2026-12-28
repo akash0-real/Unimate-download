@@ -126,7 +126,7 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
   {
     id: 'desktop',
     tag: 'Native Desktop',
-    title: 'Rust and Rune at 60+ FPS.',
+    title: 'Native Rust and Rune UI.',
     description:
       'Compiled with Rune over a background Tokio async runtime so network calls, avatar caching, and SSE streams never block the UI thread.',
     points: [

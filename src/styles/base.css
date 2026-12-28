@@ -22,11 +22,11 @@ html {
 body {
   margin: 0;
   padding: 0;
-  min-height: 100dvh;
+  min-height: 100svh;
   background-color: var(--cream-bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -58,18 +58,31 @@ h2,
 h3,
 h4,
 .serif {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 700;
   margin: 0;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   overflow-wrap: break-word;
   text-wrap: balance;
+  hanging-punctuation: first allow-end last;
   min-width: 0;
 }
 
-p {
+p,
+blockquote {
   margin: 0;
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end last;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: 'zero' 1;
 }
 
 :focus-visible {

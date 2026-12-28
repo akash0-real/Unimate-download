@@ -18,8 +18,8 @@ export function CoreValuesSection() {
               Built on a native Rust stack
             </h2>
             <p className="stack-band__sub">
-              Native 60+ FPS desktop performance paired with a Rune WebAssembly web app and SHA-256
-              verified downloads.
+              Native Rust desktop speed paired with a Rune WebAssembly web app and SHA-256 verified
+              downloads.
             </p>
             <ul className="stack-band__list" aria-label="Core technologies">
               {STACK_BADGES.map((badge) => (
@@ -36,7 +36,7 @@ export function CoreValuesSection() {
         <div className="container">
           <div className="values-header">
             <h2 id="values-heading" className="values-title">
-              Our core <em className="accent-italic">values</em>
+              Our core <span className="accent-highlight">values</span>
             </h2>
             <p className="values-subtitle">
               Sign in with a .edu, .edu.in, or .ac.in OTP. Every directory, Study Table, and message
