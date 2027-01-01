@@ -19,7 +19,6 @@ export function SiteHeader({
 
   const navItems = [
     { href: `${prefix}#demo`, label: 'Film' },
-    { href: `${prefix}#workflows`, label: 'Workspace' },
     { href: `${prefix}#values`, label: 'Campus' },
     { href: `${prefix}#architecture`, label: 'Architecture' },
     { href: './terms.html', label: 'Terms', active: isSubpage },

@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroSection } from './components/HeroSection';
 import { VideoStage } from './components/VideoStage';
-import { WorkflowShowcase } from './components/WorkflowShowcase';
 import { CoreValuesSection } from './components/CoreValuesSection';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { DownloadSection } from './components/DownloadSection';
@@ -24,7 +23,6 @@ export function App() {
       <main id="main-content">
         <HeroSection motionPaused={motionPaused} />
         <VideoStage motionPaused={motionPaused} />
-        <WorkflowShowcase />
         <CoreValuesSection motionPaused={motionPaused} />
         <ArchitectureSection />
         <DownloadSection />

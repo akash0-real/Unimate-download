@@ -85,17 +85,12 @@ export function SiteFooter({ isSubpage = false, motionPaused = false }: SiteFoot
             <ul className="footer-col__list">
               <li>
                 <a href={`${prefix}#demo`} className="footer-col__link">
-                  Product video
-                </a>
-              </li>
-              <li>
-                <a href={`${prefix}#workflows`} className="footer-col__link">
-                  Workspace screens
+                  Product film
                 </a>
               </li>
               <li>
                 <a href={`${prefix}#values`} className="footer-col__link">
-                  Core values
+                  Campus workflows
                 </a>
               </li>
               <li>
