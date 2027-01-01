@@ -43,12 +43,12 @@ const NODES: BlueprintNode[] = [
     w: 212,
     h: 96,
     title: 'Native Desktop',
-    sub: 'Rust · Rune UI · Tokio',
+    sub: 'Rune AppSpec · Tokio · Waker',
     tag: 'NATIVE',
     accent: 'cream',
     cratePath: 'apps/desktop',
     inspector:
-      'Native Rune UI desktop client over a multi-threaded Tokio runtime. Network calls, avatar caching, and SSE streams run off-thread so frames never stall.',
+      'GPU-accelerated Rune AppSpec UI backed by a Tokio TaskSpawner. HTTP calls, avatar caching, and SSE streams run off-thread and wake the UI via Rune Waker + AppSpec::poll, with native OS notifications and crash.log resilience.',
     guarantee: 'Linux x86_64, macOS Apple Silicon, Windows x86_64',
   },
   {
@@ -58,13 +58,13 @@ const NODES: BlueprintNode[] = [
     w: 212,
     h: 96,
     title: 'WebAssembly App',
-    sub: 'Rune wasm32 · Brotli / Gzip',
+    sub: 'Rune wasm32 · WebGPU / Canvas',
     tag: 'WASM PWA',
     accent: 'sage',
     cratePath: 'apps/web',
     inspector:
-      'The same Rust and Rune frontend compiled to wasm32, pre-compressed with Brotli and Gzip, served directly by Axum at /web/ as an installable PWA.',
-    guarantee: 'Single UI codebase shared with native desktop',
+      'The same Rust and Rune UI compiled to wasm32-unknown-unknown + wasm-bindgen (WebGPU or CPU canvas), pre-compressed with Brotli/Gzip, using browser fetch SSE + Rune Waker and served directly by Axum at /web/.',
+    guarantee: 'Full feature & UI parity with native desktop',
   },
   {
     id: 'core',
@@ -73,12 +73,12 @@ const NODES: BlueprintNode[] = [
     w: 198,
     h: 110,
     title: 'unimate-core',
-    sub: 'Serde · reqwest · rustls',
+    sub: 'Serde · reqwest · SessionStore',
     tag: 'SHARED CRATE',
     accent: 'sand',
     cratePath: 'crates/unimate-core',
     inspector:
-      'Shared domain crate holding camelCase Serde models, .edu/.edu.in/.ac.in email validation, bundled /api/colleges domain matching, and SessionStore.',
+      'Shared domain crate holding camelCase Serde models (auth, student, desk, unblock, team, vouch, moderation), .edu/.edu.in/.ac.in + 6-digit OTP validation, UniMateClient (reqwest + rustls-tls), and SessionStore.',
     guarantee: 'Compile-time contract parity across clients & API',
   },
   {
@@ -103,12 +103,12 @@ const NODES: BlueprintNode[] = [
     w: 226,
     h: 96,
     title: 'EventHub (SSE)',
-    sub: 'GET /api/events',
+    sub: 'GET /api/events · watch drain',
     tag: 'LIVE PUSH',
     accent: 'sage',
     cratePath: 'backend/src/events.rs',
     inspector:
-      'Broadcasts DMs, Study Desk check-ins, Unblock claims, and Ship Room updates with zero polling. Graceful SIGTERM drain closes streams cleanly.',
+      'Broadcasts DMs, connection requests, Study Desk check-ins, Unblock Card claims, and Team Ship Room updates over SSE with zero polling. SIGTERM/SIGINT drains connections cleanly via watch::Sender<bool>.',
     guarantee: 'Zero-polling real-time fan-out per campus',
   },
   {
@@ -793,8 +793,8 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                   </defs>
 
                   {[
-                    { x: 110, title: 'Rune UI Thread', sub: 'Native & wasm32 UI', stroke: '#f7f3ee', fill: '#211e1b' },
-                    { x: 335, title: 'Async Worker', sub: 'Tokio + unimate-core', stroke: '#f4ebd9', fill: '#29241d' },
+                    { x: 110, title: 'Rune UI Thread', sub: 'AppSpec::poll + Waker', stroke: '#f7f3ee', fill: '#211e1b' },
+                    { x: 335, title: 'TaskSpawner', sub: 'Tokio + UniMateClient', stroke: '#f4ebd9', fill: '#29241d' },
                     { x: 560, title: 'Axum 0.8 + AuthUser', sub: 'JWT + token_version', stroke: '#9ab8bc', fill: '#1c2b2d' },
                     { x: 785, title: 'SQLite WAL Pool', sub: '4-conn spawn_blocking', stroke: '#f7f3ee', fill: '#1f1e1c' },
                     { x: 1010, title: 'EventHub / PG', sub: 'SSE + LISTEN/NOTIFY', stroke: '#d97757', fill: '#2d1e19' },
@@ -845,7 +845,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
 
                   <line x1={110} y1={114} x2={326} y2={114} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
                   <text x={222} y={103} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
-                    1. dispatch async action (zero UI stall)
+                    1. spawn async future (zero UI stall)
                   </text>
 
                   <line x1={335} y1={156} x2={551} y2={156} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
@@ -875,7 +875,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
 
                   <line x1={335} y1={376} x2={119} y2={376} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
                   <text x={222} y={365} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
-                    7. state update -&gt; Rune reactive repaint
+                    7. channel + Rune Waker -&gt; AppSpec::poll
                   </text>
                 </svg>
               </div>

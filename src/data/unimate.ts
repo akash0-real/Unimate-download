@@ -126,13 +126,13 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
   {
     id: 'desktop',
     tag: 'Native Desktop',
-    title: 'Native Rust and Rune UI.',
+    title: 'GPU-accelerated Rust & Rune UI.',
     description:
-      'Compiled with Rune over a background Tokio async runtime so network calls, avatar caching, and SSE streams never block the UI thread.',
+      'Compiled with Rune AppSpec over a Tokio TaskSpawner and Waker bridge so network calls, avatar caching, and SSE streams never block the UI thread.',
     points: [
       'Linux x86_64, macOS Apple Silicon, and Windows x86_64 binaries',
-      'Native OS desktop notifications and local avatar cache',
-      'Shared unimate-core domain crate and camelCase API client',
+      'Native OS desktop notifications (mute toggle + cooldown) and crash.log hook',
+      'Shared unimate-core domain crate, SessionStore, and camelCase API client',
     ],
     tint: 'surface',
   },
@@ -141,11 +141,11 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
     tag: 'WebAssembly App',
     title: 'Rune WebAssembly bundle at /web/.',
     description:
-      'The same Rust + Rune frontend compiled to wasm32 with pre-compressed brotli/gzip serving, lazy-loaded illustrations, and installable PWA support.',
+      'The exact same Rust and Rune UI compiled to wasm32-unknown-unknown (WebGPU or CPU canvas) with pre-compressed Brotli/Gzip serving and installable PWA support.',
     points: [
-      'Pre-compressed brotli & gzip WASM bundle served directly by Axum',
-      'Installable on iOS, Android, and desktop browsers',
-      'Same HTTP, SSE, and UI codebase as the native desktop client',
+      'Browser fetch SSE stream + Rune Waker for live updates with zero polling',
+      'Installable on iOS, Android, and desktop browsers with full feature parity',
+      'Served directly by Axum with matching editorial tokens and in-app toasts',
     ],
     tint: 'sage',
   },
@@ -154,11 +154,11 @@ export const ARCHITECTURE_PILLARS: Pillar[] = [
     tag: 'Axum 0.8 Backend',
     title: 'Single binary with SQLite WAL or Postgres.',
     description:
-      'Deploy a campus instance with embedded SQLite WAL and scheduled VACUUM INTO snapshots, or scale horizontally with PostgreSQL LISTEN/NOTIFY.',
+      'Deploy a campus instance with a 4-connection SQLite WAL pool (spawn_blocking + scheduled VACUUM INTO snapshots), or scale out with PgScaleLayer LISTEN/NOTIFY.',
     points: [
-      'Argon2id hashing, token_version JWT revocation, CSP and HSTS',
-      'S3 or Cloudflare R2 SigV4 presigned avatars plus local HMAC fallback',
-      'Docker Compose, /healthz probe, and Prometheus /metrics',
+      'Argon2id hashing, token_version JWT revocation, sliding-window rate limits, CSP/HSTS',
+      'S3 or Cloudflare R2 SigV4 presigned avatars plus HMAC local vault & magic-byte checks',
+      'Docker Compose, /healthz deep readiness probe, Prometheus /metrics, and JSON tracing',
     ],
     tint: 'terracotta',
   },
