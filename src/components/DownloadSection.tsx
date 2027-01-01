@@ -41,9 +41,9 @@ export function DownloadSection() {
             Download UniMate.
           </h2>
           <p className="section__subtitle">
-            Each {UNIMATE_VERSION} package includes the native Rune desktop app, backend server, and
-            Rune WebAssembly web app. UniMate is proprietary software (All Rights Reserved). By
-            downloading or signing in, you agree to the{' '}
+            Each <span className="tabular-nums">{UNIMATE_VERSION}</span> package includes the native
+            Rune desktop app, backend server, and Rune WebAssembly web app. UniMate is proprietary
+            software (All Rights Reserved). By downloading or signing in, you agree to the{' '}
             <a href="./terms.html" className="inline-link">
               Terms, Conditions, and Proprietary License
             </a>
@@ -65,7 +65,9 @@ export function DownloadSection() {
                       <PlatformIcon id={target.id} />
                       <h3 className="download-card__name">{target.name}</h3>
                     </div>
-                    {isRecommended && <span className="pill pill--surface">Your OS</span>}
+                    {isRecommended && (
+                      <span className="download-card__detected">Detected OS</span>
+                    )}
                   </div>
                   <p className="download-card__arch">{target.arch}</p>
                 </div>
@@ -78,7 +80,7 @@ export function DownloadSection() {
                     type="button"
                     className="btn btn--sm download-card__copy-btn"
                     onClick={() => handleCopy(target.id, target.runHint)}
-                    aria-label={`Copy ${target.name} run command`}
+                    aria-label={`Copy ${target.name} install command`}
                   >
                     {copiedKey === target.id ? (
                       <Check size={14} aria-hidden="true" />

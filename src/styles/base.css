@@ -26,8 +26,8 @@ body {
   background-color: var(--cream-bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: 1.58;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -62,7 +62,7 @@ h4,
   font-weight: 700;
   margin: 0;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   overflow-wrap: break-word;
   text-wrap: balance;
   min-width: 0;
@@ -70,6 +70,10 @@ h4,
 
 p {
   margin: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
@@ -99,7 +103,7 @@ p {
   color: var(--surface);
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   transform: translateY(-200%);
   transition: transform var(--dur-fast) var(--ease-soothe);
 }
@@ -132,7 +136,7 @@ p {
   background-color: var(--surface);
   color: var(--ink);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   line-height: 1.1;
   cursor: pointer;
   box-shadow: var(--shadow-md);
@@ -173,7 +177,7 @@ p {
 
 .btn--sm {
   padding: 0.5rem 1.05rem;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   box-shadow: var(--shadow-sm);
 }
 
@@ -183,8 +187,8 @@ p {
 }
 
 .btn--lg {
-  padding: 0.95rem 1.75rem;
-  font-size: 1rem;
+  padding: 0.95rem 1.85rem;
+  font-size: var(--text-body);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,37 +196,6 @@ p {
   .btn:active {
     transform: none;
   }
-}
-
-/* Editorial Tag */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.78rem;
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-pill);
-  background-color: var(--pill-bg);
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.pill--sage {
-  background-color: var(--sage-soft);
-}
-
-.pill--sand {
-  background-color: var(--sand-soft);
-}
-
-.pill--terracotta {
-  background-color: var(--terracotta-soft);
-}
-
-.pill--surface {
-  background-color: var(--surface);
 }
 
 /* Brutalist Card Primitive */
@@ -244,4 +217,14 @@ p {
 
 .surface-card--terracotta {
   background-color: var(--terracotta-soft);
+}
+
+/* Modal scroll-chaining guard (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

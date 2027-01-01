@@ -812,7 +812,7 @@ export function ArchitectureSection() {
             return (
               <article key={pillar.id} className={cardClass}>
                 <div className="pillar-card__top">
-                  <span className="pill pill--surface">{pillar.tag}</span>
+                  <span className="pillar-card__meta">{pillar.tag}</span>
                   <h3 className="pillar-card__title">{pillar.title}</h3>
                   <p className="pillar-card__desc">{pillar.description}</p>
                 </div>

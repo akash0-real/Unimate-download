@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { WORKFLOW_SHOTS } from '../data/unimate';
 
@@ -6,11 +6,12 @@ export function WorkflowShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const pressedOutsideRef = useRef(false);
 
   const activeShot = WORKFLOW_SHOTS[activeIndex];
   const total = WORKFLOW_SHOTS.length;
 
-  // Preload all 8 screenshots on mount so tab switching is immediate
+  // Preload all 8 screenshots on mount so deck switching is immediate
   useEffect(() => {
     WORKFLOW_SHOTS.forEach((shot) => {
       const img = new Image();
@@ -39,6 +40,26 @@ export function WorkflowShowcase() {
     setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   };
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
+  const isPointerOutsideDialog = (clientX: number, clientY: number, dialog: HTMLDialogElement) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      clientX < rect.left ||
+      clientX > rect.right ||
+      clientY < rect.top ||
+      clientY > rect.bottom
+    );
+  };
+
   return (
     <section
       id="workflows"
@@ -48,16 +69,21 @@ export function WorkflowShowcase() {
       <div className="container container--wide">
         <div className="section__header section__header--left">
           <h2 id="workflows-heading" className="section__title">
-            Inside the <em className="accent-italic">workspace</em>.
+            Inside the workspace.
           </h2>
           <p className="section__subtitle">
             Native Rune desktop and WebAssembly web clients share the same layout, palette, and
-            real-time SSE contract. Click any view to flip through the deck.
+            real-time SSE contract. Select any screen to flip through the deck.
           </p>
         </div>
 
         {/* Mobile/Tablet horizontal pill tabs */}
-        <div className="workspace-mobile-tabs" role="tablist" aria-label="Workspace screens">
+        <div
+          className="workspace-mobile-tabs"
+          role="tablist"
+          aria-label="Workspace screens"
+          onKeyDown={handleKeyDown}
+        >
           {WORKFLOW_SHOTS.map((shot, idx) => {
             const selected = idx === activeIndex;
             return (
@@ -82,7 +108,12 @@ export function WorkflowShowcase() {
         </div>
 
         <div className="workspace-split">
-          <div className="workspace-rail" role="tablist" aria-label="UniMate product screens">
+          <div
+            className="workspace-rail"
+            role="tablist"
+            aria-label="UniMate product screens"
+            onKeyDown={handleKeyDown}
+          >
             {WORKFLOW_SHOTS.map((shot, idx) => {
               const selected = idx === activeIndex;
               const tintClass =
@@ -209,7 +240,7 @@ export function WorkflowShowcase() {
               <p className="workspace-frame__caption">{activeShot.detail}</p>
 
               <div className="tour-info__arrows">
-                <span className="tour-info__counter">
+                <span className="tour-info__counter tabular-nums">
                   {activeIndex + 1} / {total}
                 </span>
                 <button
@@ -239,10 +270,18 @@ export function WorkflowShowcase() {
         className="lightbox-dialog"
         aria-labelledby="lightbox-title"
         onClose={() => setLightboxOpen(false)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) {
+        onPointerDown={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+          pressedOutsideRef.current = isPointerOutsideDialog(e.clientX, e.clientY, dialog);
+        }}
+        onPointerUp={(e) => {
+          const dialog = dialogRef.current;
+          if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+          if (pressedOutsideRef.current && isPointerOutsideDialog(e.clientX, e.clientY, dialog)) {
             setLightboxOpen(false);
           }
+          pressedOutsideRef.current = false;
         }}
         {...({ closedby: 'any' } as Record<string, string>)}
       >
@@ -255,6 +294,7 @@ export function WorkflowShowcase() {
             className="btn btn--sm"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close full screen preview"
+            autoFocus
           >
             <X size={16} aria-hidden="true" />
             <span>Close</span>

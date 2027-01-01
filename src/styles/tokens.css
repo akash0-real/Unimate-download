@@ -1,8 +1,7 @@
-/* hallmark: v2.0.0 | theme: unimate-editorial-brutalist (by request) | genre: editorial | signature: interactive workspace rail and scroll video stage */
-/* critique: replaced pure white, glass blur, bounce easing, and redundant pills with warm paper surfaces, exponential ease-out, and unified column gaps */
+/* UniMate Editorial Brutalist Design Tokens */
 
 :root {
-  /* Core Palette (warm paper-tinted surface instead of pure #fff) */
+  /* Core Palette (warm paper-tinted surface, never pure #fff or #000) */
   --cream-bg: #f7f3ee;
   --cream-muted: #c9c2b8;
   --auth-bg: #faf8f5;
@@ -11,7 +10,7 @@
   --ink-elevated: #1f1e1c;
   --ink-border: #33312d;
   --ink-secondary: #4a4640;
-  --ink-muted: #6f6a62;
+  --ink-muted: #67625a;
   --ink-subtle: #999288;
 
   /* Brand & Accent Surfaces */
@@ -25,12 +24,17 @@
   --danger: #b54d2b;
   --pill-bg: #f1eee8;
   --divider: #e5e0d7;
-  --backdrop-scrim: rgba(20, 20, 19, 0.78);
+  --backdrop-scrim: rgba(20, 20, 19, 0.8);
 
-  /* Typography */
+  /* Typography (2 families + monospace strictly for shell commands & crate paths) */
   --font-serif: "Newsreader", Georgia, "DejaVu Serif", "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* 3-Size Body Typography Scale */
+  --text-heading: 1.5rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
 
   /* Geometry & Borders */
   --border-w: 2px;
@@ -46,14 +50,14 @@
   --shadow-xl: 0 8px 0 var(--ink);
 
   /* Layout */
-  --container-max: 100%;
-  --stage-max: 100%;
-  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --container-max: 1380px;
+  --stage-max: 1520px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.25rem);
   --col-gap: clamp(1.5rem, 2.5vw, 2.25rem);
 
   /* Motion (exponential ease-out, zero bouncy overshoot) */
   --ease-soothe: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 140ms;
+  --dur-fast: 150ms;
   --dur-med: 220ms;
-  --dur-slow: 320ms;
+  --dur-slow: 360ms;
 }
