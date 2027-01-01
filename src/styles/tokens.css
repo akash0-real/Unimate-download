@@ -1,5 +1,4 @@
-/* hallmark: v2.0.0 | theme: unimate-editorial-brutalist (by request) | genre: editorial | signature: interactive workspace rail and scroll video stage */
-/* critique: replaced pure white, glass blur, bounce easing, and redundant pills with warm paper surfaces, exponential ease-out, and unified column gaps */
+/* UniMate Editorial Brutalist Design Tokens */
 
 :root {
   /* Core Neutral Scale (unified warm stone hue ~35deg across all shades) */
@@ -33,6 +32,11 @@
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
+  /* 3-Size Body Typography Scale */
+  --text-heading: 1.5rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
   /* Geometry & Borders */
   --border-w: 2px;
   --radius-sm: 12px;
@@ -47,14 +51,14 @@
   --shadow-xl: 0 5px 0 var(--ink);
 
   /* Layout */
-  --container-max: 100%;
-  --stage-max: 100%;
-  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --container-max: 1380px;
+  --stage-max: 1520px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.25rem);
   --col-gap: clamp(1.5rem, 2.5vw, 2.25rem);
 
   /* Motion (exponential ease-out, zero bouncy overshoot) */
   --ease-soothe: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 140ms;
+  --dur-fast: 150ms;
   --dur-med: 220ms;
-  --dur-slow: 320ms;
+  --dur-slow: 360ms;
 }
