@@ -24,7 +24,7 @@ export function App() {
         <HeroSection motionPaused={motionPaused} />
         <VideoStage motionPaused={motionPaused} />
         <CoreValuesSection motionPaused={motionPaused} />
-        <ArchitectureSection />
+        <ArchitectureSection motionPaused={motionPaused} />
         <DownloadSection />
       </main>
       <SiteFooter motionPaused={motionPaused} />
