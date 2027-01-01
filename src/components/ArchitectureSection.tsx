@@ -44,7 +44,7 @@ const NODES: BlueprintNode[] = [
     h: 96,
     title: 'Native Desktop',
     sub: 'Rust · Rune UI · Tokio',
-    tag: '60+ FPS',
+    tag: 'NATIVE',
     accent: 'cream',
     cratePath: 'apps/desktop',
     inspector:
@@ -356,24 +356,16 @@ const INVARIANTS = [
       'Peer skill vouches capped at 3/week, no same-session mutual vouching',
       'Vouches require completed Unblock Card or >= 2-builder confirmed Ship Room',
       'Consent-first ephemeral moderation: preview before submit, 30-day TTL, anti-brigading',
-      'Verified by integration test suite plus 44 adversarial security tests',
+      'Verified by integration and adversarial security test suites',
     ],
   },
-];
-
-const TELEMETRY_SPECS = [
-  { value: '3 Crates', label: 'Rust Cargo workspace' },
-  { value: 'Rune + WASM', label: 'Native & /web/ UI parity' },
-  { value: '4-Conn WAL', label: 'Offloaded SQLite pool' },
-  { value: '44 Tests', label: 'Adversarial security suite' },
-  { value: '60+ FPS', label: 'Non-blocking render loop' },
 ];
 
 function nodeFill(accent: BlueprintNode['accent']): string {
   if (accent === 'sage') return '#1c2b2d';
   if (accent === 'sand') return '#29241d';
   if (accent === 'terracotta') return '#2d1e19';
-  return '#1f1e1c';
+  return '#211e1b';
 }
 
 function nodeStroke(accent: BlueprintNode['accent']): string {
@@ -570,7 +562,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         x={zone.x + zone.w / 2}
                         y={zone.y + 20}
                         textAnchor="middle"
-                        fontFamily="ui-monospace, monospace"
+                        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
                         fontSize="10"
                         fontWeight="700"
                         letterSpacing="1.6"
@@ -633,7 +625,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                               x={wire.label.x}
                               y={wire.label.y + 1}
                               textAnchor="middle"
-                              fontFamily="ui-monospace, monospace"
+                              fontFamily="'IBM Plex Mono', ui-monospace, monospace"
                               fontSize="9.8"
                               fontWeight="600"
                               fill={stroke}
@@ -700,7 +692,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         <text
                           x={node.x + 15}
                           y={node.y + 25}
-                          fontFamily="ui-monospace, monospace"
+                          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
                           fontSize="9.5"
                           fontWeight="700"
                           letterSpacing="0.8"
@@ -711,7 +703,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         <text
                           x={node.x + 15}
                           y={node.y + 52}
-                          fontFamily="Newsreader, Georgia, serif"
+                          fontFamily="'Bricolage Grotesque', system-ui, sans-serif"
                           fontWeight="700"
                           fontSize="16.5"
                           fill="#f7f3ee"
@@ -721,7 +713,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         <text
                           x={node.x + 15}
                           y={node.y + 74}
-                          fontFamily="ui-monospace, monospace"
+                          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
                           fontSize="10.8"
                           fill="#c9c2b8"
                         >
@@ -801,7 +793,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                   </defs>
 
                   {[
-                    { x: 110, title: 'Rune UI Thread', sub: 'Native & wasm32 60 FPS', stroke: '#f7f3ee', fill: '#1f1e1c' },
+                    { x: 110, title: 'Rune UI Thread', sub: 'Native & wasm32 UI', stroke: '#f7f3ee', fill: '#211e1b' },
                     { x: 335, title: 'Async Worker', sub: 'Tokio + unimate-core', stroke: '#f4ebd9', fill: '#29241d' },
                     { x: 560, title: 'Axum 0.8 + AuthUser', sub: 'JWT + token_version', stroke: '#9ab8bc', fill: '#1c2b2d' },
                     { x: 785, title: 'SQLite WAL Pool', sub: '4-conn spawn_blocking', stroke: '#f7f3ee', fill: '#1f1e1c' },
@@ -831,7 +823,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         x={lane.x}
                         y={38}
                         textAnchor="middle"
-                        fontFamily="Newsreader, Georgia, serif"
+                        fontFamily="'Bricolage Grotesque', system-ui, sans-serif"
                         fontWeight="700"
                         fontSize="14.5"
                         fill="#f7f3ee"
@@ -842,7 +834,7 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                         x={lane.x}
                         y={56}
                         textAnchor="middle"
-                        fontFamily="ui-monospace, monospace"
+                        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
                         fontSize="10.2"
                         fill="#c9c2b8"
                       >
@@ -852,37 +844,37 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
                   ))}
 
                   <line x1={110} y1={114} x2={326} y2={114} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
-                  <text x={222} y={103} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
+                  <text x={222} y={103} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
                     1. dispatch async action (zero UI stall)
                   </text>
 
                   <line x1={335} y1={156} x2={551} y2={156} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
-                  <text x={447} y={145} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
+                  <text x={447} y={145} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
                     2. HTTPS JSON + Bearer JWT (rustls)
                   </text>
 
                   <line x1={560} y1={198} x2={776} y2={198} stroke="#9ab8bc" strokeWidth="2" markerEnd="url(#seq-arrow-sage)" />
-                  <text x={672} y={187} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fill="#9ab8bc">
+                  <text x={672} y={187} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#9ab8bc">
                     3. AuthUser: verify token_version + campus_domain
                   </text>
 
                   <line x1={785} y1={240} x2={569} y2={240} stroke="#c9c2b8" strokeWidth="2" strokeDasharray="6 4" markerEnd="url(#seq-arrow-cream)" />
-                  <text x={672} y={229} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fill="#c9c2b8">
+                  <text x={672} y={229} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#c9c2b8">
                     4. WAL read/write result (spawn_blocking)
                   </text>
 
                   <line x1={560} y1={284} x2={1001} y2={284} stroke="#d97757" strokeWidth="2.2" markerEnd="url(#seq-arrow-terra)" />
-                  <text x={785} y={273} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fontWeight="600" fill="#d97757">
+                  <text x={785} y={273} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fontWeight="600" fill="#d97757">
                     5. publish ServerEvent (broadcast + PG NOTIFY)
                   </text>
 
                   <line x1={1010} y1={330} x2={344} y2={330} stroke="#9ab8bc" strokeWidth="2.2" strokeDasharray="7 4" markerEnd="url(#seq-arrow-sage)" />
-                  <text x={672} y={319} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fontWeight="600" fill="#9ab8bc">
+                  <text x={672} y={319} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fontWeight="600" fill="#9ab8bc">
                     6. SSE stream push on GET /api/events (zero polling)
                   </text>
 
                   <line x1={335} y1={376} x2={119} y2={376} stroke="#f7f3ee" strokeWidth="2" markerEnd="url(#seq-arrow-cream)" />
-                  <text x={222} y={365} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
+                  <text x={222} y={365} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize="11.2" fill="#f7f3ee">
                     7. state update -&gt; Rune reactive repaint
                   </text>
                 </svg>
@@ -909,15 +901,6 @@ export function ArchitectureSection({ motionPaused = false }: ArchitectureSectio
               ))}
             </div>
           )}
-
-          <div className="arch-telemetry">
-            {TELEMETRY_SPECS.map((spec) => (
-              <div key={spec.label} className="arch-telemetry__item">
-                <strong className="arch-telemetry__value tabular-nums">{spec.value}</strong>
-                <span className="arch-telemetry__label">{spec.label}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="pillars-grid">

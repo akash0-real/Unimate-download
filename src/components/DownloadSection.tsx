@@ -38,7 +38,7 @@ export function DownloadSection() {
       <div className="container">
         <div className="section__header">
           <h2 id="download-heading" className="section__title">
-            Download UniMate.
+            Install UniMate now.
           </h2>
           <p className="section__subtitle">
             Each <span className="tabular-nums">{UNIMATE_VERSION}</span> package includes the native
@@ -96,7 +96,7 @@ export function DownloadSection() {
                     className={`btn ${isRecommended ? 'btn--ink' : 'btn--primary'}`}
                   >
                     <Download size={16} aria-hidden="true" />
-                    <span>Download for {target.name}</span>
+                    <span>Get UniMate for {target.name}</span>
                   </a>
                   <a href={target.checksumUrl} className="download-card__checksum">
                     {target.archive} (SHA-256)
